@@ -724,7 +724,7 @@ a.case-card:hover,.tile:hover,.rec-card:hover,.rel-item:hover,.type-btn:hover,.r
 .pdf-ind{margin-top:8px;padding-top:7px;border-top:1px dashed #E1E3EB;font-size:11.5px;color:#5C6579}
 .pdf-foot{position:absolute;left:56px;right:56px;bottom:28px;display:flex;justify-content:space-between;font-size:10.5px;color:#8A91A3}
 
-/* ===== 자료집 원문 사례 화면 ===== */
+/* ===== 길라잡이 원문 사례 화면 ===== */
 .type-group{display:grid;gap:10px}
 .type-group+.type-group{margin-top:10px}
 .tg-h{font-size:15px;color:var(--muted);font-weight:600}
@@ -1099,17 +1099,17 @@ small,.tile span,.fc-desc,.mag-eg,.meter span,.radio span,.hint,.quote,.cloud sp
 <script>
 "use strict";
 /* =========================================================
-   공개 콘텐츠 (정적 배포 대상) — 자료집 확정본 수령 시 교체
+   공개 콘텐츠 (정적 배포 대상) — 길라잡이 확정본 수령 시 교체
    ========================================================= */
 const APP_VERSION = "1.2.0 시안";
 const CONTENT = { name: "「다:행 긍정행동」", version: "2026.11.15 수정본", index: "Ⅳ장 사례 12개 · 부록 자료 8개", pageNote: "쪽 번호는 확정본에서 반영" };
 
-/* 자료집 Ⅲ·Ⅳ장의 두 문제행동 유형 */
+/* 길라잡이 Ⅲ·Ⅳ장의 두 문제행동 유형 */
 const CATS = {
   aggr:{label:"공격행동·분노조절의 어려움", short:"공격행동·분노조절"},
   smart:{label:"스마트기기 과몰입 및 온라인 관계 문제", short:"스마트기기·온라인"}
 };
-/* 행동 형태: cat이 있는 항목은 자료집 사례와 연결, 없는 항목은 ABC 기록 빠른 선택용 */
+/* 행동 형태: cat이 있는 항목은 길라잡이 사례와 연결, 없는 항목은 ABC 기록 빠른 선택용 */
 const TYPES = {
   throw:{label:"물건 던지기", hint:"학습도구·공·의자 던지기", cat:"aggr"},
   verbal:{label:"소리 지르기·욕설", hint:"비난, 괴성, 거친 항의", cat:"aggr"},
@@ -1121,7 +1121,7 @@ const TYPES = {
   leave:{label:"자리 이탈"}, avoid:{label:"과제 거부"}, withdraw:{label:"참여 저조"},
   disrupt:{label:"수업 방해"}, sensory:{label:"반복·감각 행동"}, rule:{label:"규칙 위반"}
 };
-/* 자료집 Ⅲ장: 행동의 기능은 네 가지로만 기술 */
+/* 길라잡이 Ⅲ장: 행동의 기능은 네 가지로만 기술 */
 const FN = {
   "관심 획득":{desc:"교사나 또래의 반응·관심을 얻음", eg:"\"같이 하자\"처럼 관심을 말로 요청하기"},
   "회피·도피":{desc:"어렵거나 불편한 과제·상황·사람에게서 벗어남", eg:"\"도와주세요\", \"잠깐 쉬고 싶어요\"라고 요청하기"},
@@ -1131,7 +1131,7 @@ const FN = {
 const TIERS = {1:"1단계 보편적 지원", 2:"2단계 표준형 집중지원", 3:"3단계 맞춤형 심화지원"};
 const LEVELS = {"초":"초등","중":"중등","고":"중등"};
 
-/* 자료집 목차 (단계명은 최종 확정 명칭 반영) */
+/* 길라잡이 목차 (단계명은 최종 확정 명칭 반영) */
 const CHAPTERS = [
   {id:"I", no:"Ⅰ", title:"「다:행 긍정행동」 알아보기", lead:"「다:행 긍정행동」은 교육공동체 모두가 함께 긍정적 행동을 실천하여 모두가 행복한 학교문화를 만들어 가는 학교 차원의 대구형 긍정적 행동지원(PBS) 프로그램입니다. 학습 참여, 규칙 준수, 또래관계, 정서･행동 지원 전반을 다루며, 학교폭력 예방과 사후관리를 핵심 적용 영역으로 연계합니다.", sec:["「다:행 긍정행동」의 이해 및 개발 배경", "PBS와 학교폭력의 관계 설정 원칙", "프로그램의 운영 방향 및 지원체계", "총괄 체계와 역할 분담", "강화 체계 및 운영 예산", "적용 대상 및 활용 주체", "PBS 실행의 법적 근거"]},
   {id:"II", no:"Ⅱ", title:"「다:행 긍정행동」 3단계 지원체계", lead:"학생의 문제행동은 모든 학생에게 같은 모습과 강도로 나타나지 않습니다. 대부분의 학생은 학교와 학급에서 기대하는 행동을 명확하게 배우고 긍정적인 피드백을 받는 것만으로도 적절한 행동을 실천할 수 있습니다. 반면, 일부 학생에게는 보다 구체적이고 반복적인 지원이 필요하며, 지속적이거나 위험 수준이 높은 행동을 보이는 학생에게는 개별화된 지원이 필요합니다.", sec:["3단계 지원체계의 이해", "지원 단계별 운영 및 적용", "학교급별 적용 방안", "학교 차원의 공동 지원체계"]},
@@ -1152,7 +1152,7 @@ const FORM_GROUPS = [
   {id:"g3", tier:"서식"}
 ];
 const FORMS = [
-  {id:"c1", g:"g1", no:"부록 1", name:"「다:행 긍정행동」 온라인 플랫폼 활용", desc:"자료집 검색, ABC 관찰기록, 누적기록과 서식 활용 방법을 교실 장면별로 안내하는 활용 가이드", tag:"플랫폼 활용 · 한글(.hwpx)", file:"forms/appendix-1-guide.zip", dl:"부록1_다행 긍정행동 온라인 플랫폼 활용 가이드.zip", full:false, art:"site", card:true},
+  {id:"c1", g:"g1", no:"부록 1", name:"「다:행 긍정행동」 온라인 플랫폼 활용", desc:"길라잡이 검색, ABC 관찰기록, 누적기록과 서식 활용 방법을 교실 장면별로 안내하는 활용 가이드", tag:"플랫폼 활용 · 한글(.hwpx)", file:"forms/appendix-1-guide.zip", dl:"부록1_다행 긍정행동 온라인 플랫폼 활용 가이드.zip", full:false, art:"site", card:true},
   {id:"c2", g:"g2", no:"부록 2", name:"공격성 대체훈련(ART) 프로그램", desc:"사회 기술·분노 통제·도덕성 추론 훈련으로 구성된 ART를 1·2단계에 맞게 재구성한 프로그램과 초·중등 적용 사례", tag:"프로그램 · 1·2단계", file:"forms/appendix-all.zip", dl:"부록_바로 활용하는 다행 긍정행동 자료.zip", full:true, art:"talk", card:true},
   {id:"c3", g:"g3", no:"부록 3", name:"사회 기술 수행 점검지", desc:"기술을 언제·어디서·누구와 시도할지 정하고, 수행한 뒤 스스로 평가하는 점검지", tag:"서식 · ART 연계", file:"forms/appendix-3.zip", dl:"부록3_사회 기술 수행 점검지.zip", full:false, art:"check", card:true},
   {id:"c4", g:"g3", no:"부록 4", name:"긍정행동 실천 워크북 및 행동계약서", desc:"목표 행동과 약속을 함께 정하는 행동계약서, 긍정 행동 활동지, 행동계약 이행 점검표", tag:"서식 3종 · 2단계", file:"forms/appendix-4.zip", dl:"부록4_긍정행동 실천 워크북 및 행동계약서.zip", full:false, art:"contract", card:true},
@@ -1563,10 +1563,10 @@ VIEWS.home = ()=>{
     <a class="mag-card find" href="#search" data-mag>
       <span class="mag-field" aria-hidden="true"></span>
       <span class="mag-icon" data-mag-target>${ic("book","xl")}</span>
-      <b class="mag-title">PBS 자료집 검색</b>
-      <span class="mag-desc">교실 상황을 평소 말로 적으면 「다:행 긍정행동」 자료집에서 비슷한 사례와 지도 전략을 찾아 드려요.</span>
+      <b class="mag-title">PBS 길라잡이 검색</b>
+      <span class="mag-desc">교실 상황을 평소 말로 적으면 「다:행 긍정행동」 길라잡이에서 비슷한 사례와 지도 전략을 찾아 드려요.</span>
       <span class="mag-eg">"활동지를 주면 안 한다고 해요"</span>
-      <span class="mag-cta">${ic("search","sm")}자료집 검색하기</span>
+      <span class="mag-cta">${ic("search","sm")}길라잡이 검색하기</span>
     </a>
     <a class="mag-card rec" href="#record" data-mag>
       <span class="mag-field" aria-hidden="true"></span>
@@ -1582,7 +1582,7 @@ VIEWS.home = ()=>{
   <nav class="tiles" aria-label="보조 메뉴">
     <a class="tile" href="#students"><span class="ib">${ic("users","lg")}</span><span><b>학생 관리</b><span>실명 없이 코드로 학생을 등록하고 관리해요</span></span></a>
     <a class="tile" href="#history"><span class="ib">${ic("list","lg")}</span><span><b>누적기록</b><span>학생·기간·행동 유형별로 지난 기록을 봐요</span></span></a>
-    <a class="tile" href="#library"><span class="ib">${ic("book","lg")}</span><span><b>PBS 자료실</b><span>자료집 목차와 CICO·행동계약서 서식</span></span></a>
+    <a class="tile" href="#library"><span class="ib">${ic("book","lg")}</span><span><b>PBS 자료실</b><span>길라잡이 목차와 CICO·행동계약서 서식</span></span></a>
   </nav>
   <div class="privacy-line">${ic("shield")}<span>학생 기록은 이 기기에만 암호화되어 저장되며 서버로 전송되지 않습니다. 검색어도 이 기기 안에서만 처리돼요. <a href="#privacy">안내 자세히 보기</a></span></div>`;
 };
@@ -1646,7 +1646,7 @@ AFTER.home = ()=>{ initMagnets(); };
    ========================================================= */
 VIEWS.search = ()=>{
   const st=state.search;
-  const modeTabs = [["situation","상황 검색"],["type","행동 유형별"],["toc","자료집 목차별"]].map(([k,l])=>`<button type="button" role="tab" aria-selected="${st.mode===k}" data-act="mode" data-v="${k}">${l}</button>`).join("");
+  const modeTabs = [["situation","상황 검색"],["type","행동 유형별"],["toc","길라잡이 목차별"]].map(([k,l])=>`<button type="button" role="tab" aria-selected="${st.mode===k}" data-act="mode" data-v="${k}">${l}</button>`).join("");
   let body="";
   if(st.mode==="situation"){
     body=`<div class="ask">
@@ -1742,7 +1742,7 @@ function tocHTML(){
       `<p class="toc-lead">${esc(ch.lead||"")}</p>`,
       (ch.sec && !ch.appendix) ? `<ul class="toc-sec">${ch.sec.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>` : "",
       ch.id==="IV" ? Object.entries(CATS).map(([k,v])=>`<p class="toc-cat">${esc(v.label)}</p>${CASES.filter(c=>c.cat===k).map(c=>`<a href="#case-${c.id}"><span>사례 ${c.no} · ${esc(c.lvText)} · ${esc(c.t)}</span>${ic("chev","sm")}</a>`).join("")}`).join("") : "",
-      ch.appendix ? forms.map(f=>formBtn(f,true)+(f.id==="c1"?`<a href="#search" class="sub"><span>자료집 검색 열기</span>${ic("chev","sm")}</a><a href="#record" class="sub"><span>ABC 관찰 기록 열기</span>${ic("chev","sm")}</a>`:"")+(f.id==="c4"?["f21","f22","f23"]:f.id==="c5"?["f32","f33"]:[]).map(id=>formBtn(FORMS.find(x=>x.id===id),true)).join("")).join("")
+      ch.appendix ? forms.map(f=>formBtn(f,true)+(f.id==="c1"?`<a href="#search" class="sub"><span>길라잡이 검색 열기</span>${ic("chev","sm")}</a><a href="#record" class="sub"><span>ABC 관찰 기록 열기</span>${ic("chev","sm")}</a>`:"")+(f.id==="c4"?["f21","f22","f23"]:f.id==="c5"?["f32","f33"]:[]).map(id=>formBtn(FORMS.find(x=>x.id===id),true)).join("")).join("")
         : forms.length ? forms.map(f=>formBtn(f,true)).join("") : "",
       `<p class="toc-page">${esc(CONTENT.pageNote)}</p>`
     ].join("");
@@ -1781,7 +1781,7 @@ function caseBodyHTML(c){
 }
 VIEWS.case = ()=>{
   const c=CASE_BY[state.param];
-  if(!c) return `<div class="empty"><h3>사례를 찾을 수 없습니다</h3><p class="muted">주소가 바뀌었거나 자료집 색인에서 빠진 사례입니다.</p><a class="btn primary" href="#search">사례 찾기로 가기</a></div>`;
+  if(!c) return `<div class="empty"><h3>사례를 찾을 수 없습니다</h3><p class="muted">주소가 바뀌었거나 길라잡이 색인에서 빠진 사례입니다.</p><a class="btn primary" href="#search">사례 찾기로 가기</a></div>`;
   const same = CASES.filter(x=>x.id!==c.id && x.types.some(t=>c.types.includes(t))).slice(0,3);
   const jumps=[["cs-1","문제행동 이해"],["cs-2","1차 교수"],["cs-3","2차 교수"],["cs-4","규칙과 결과 예고"]].concat(c.caution?[["cs-5","지도 시 유의사항"]]:[]);
   return `<button class="crumb" type="button" data-act="caseBack">${ic("back","sm")}사례 목록으로</button>
@@ -1800,7 +1800,7 @@ VIEWS.case = ()=>{
         <a class="btn teal" href="#record">${ic("pen","sm")}비슷한 상황 ABC 기록하기</a>
         <a class="btn ghost" href="#library">${ic("download","sm")}행동계약서·CICO 서식</a></div>
       ${same.length?`<div class="side-card"><h2>비슷한 행동의 다른 사례</h2>${same.map(x=>`<a class="mini-case" href="#case-${x.id}"><small>${esc(CATS[x.cat].short)} · 사례 ${x.no} · ${esc(x.lvText)}</small>${esc(x.t)}</a>`).join("")}</div>`:""}
-      <p class="small muted">지도 절차는 자료집 원문을 그대로 보여 주며, 새로운 처방을 자동으로 만들지 않습니다.</p>
+      <p class="small muted">지도 절차는 길라잡이 원문을 그대로 보여 주며, 새로운 처방을 자동으로 만들지 않습니다.</p>
     </aside>
   </div>`;
 };
@@ -1875,7 +1875,7 @@ VIEWS.record = ()=>{
 
     <aside class="rec-side" aria-label="미리보기와 저장">
       <div class="preview"><span class="tape peach">실시간 미리보기</span><div id="preview"></div></div>
-      <button type="button" class="related-btn" id="openRel" data-act="openPanel">${ic("spark","lg")}<span><b>관련 PBS 사례 보기</b><span>B 행동을 기준으로 자료집 사례를 찾아요</span></span><span class="cnt num" id="relCnt">0</span></button>
+      <button type="button" class="related-btn" id="openRel" data-act="openPanel">${ic("spark","lg")}<span><b>관련 PBS 사례 보기</b><span>B 행동을 기준으로 길라잡이 사례를 찾아요</span></span><span class="cnt num" id="relCnt">0</span></button>
       <div class="side-actions">
         <button class="btn primary" type="button" data-act="toReview">${ic("check","sm")}검토하고 저장하기</button>
         <button class="btn ghost sm" type="button" data-act="resetDraft">${ic("trash","sm")}작성 내용 비우기</button>
@@ -1997,7 +1997,7 @@ VIEWS.review = ()=>{
     return `<button class="crumb" type="button" data-act="toHistory">${ic("back","sm")}누적기록</button>
      <div class="page-head"><h1>기록 확인</h1><div class="right"><span class="pill ok">${ic("check","sm")}완료 저장됨</span></div><p class="sub">저장 ${esc(fmtStamp(r.createdAt))}${r.updatedAt&&r.updatedAt!==r.createdAt?` · 수정 ${esc(fmtStamp(r.updatedAt))}`:""}</p></div>
      <div class="review-grid"><div class="sheet">${sheetHTML(r)}</div>
-      <aside class="stack"><button type="button" class="related-btn" data-act="openPanel" data-rec="${r.id}">${ic("spark","lg")}<span><b>관련 PBS 사례 보기</b><span>이 기록의 B 행동을 기준으로 자료집 사례를 찾아요</span></span><span class="cnt num">${relatedCases(r,"all").length}</span></button>
+      <aside class="stack"><button type="button" class="related-btn" data-act="openPanel" data-rec="${r.id}">${ic("spark","lg")}<span><b>관련 PBS 사례 보기</b><span>이 기록의 B 행동을 기준으로 길라잡이 사례를 찾아요</span></span><span class="cnt num">${relatedCases(r,"all").length}</span></button>
       <div class="side-card"><h2>이 기록으로</h2>
         <button class="btn primary" type="button" data-act="editRec" data-id="${r.id}">${ic("pen","sm")}수정하기</button>
         <button class="btn ghost" type="button" data-act="newRec">${ic("plus","sm")}새 기록 쓰기</button>
@@ -2144,7 +2144,7 @@ function drawHistory(){
    ========================================================= */
 VIEWS.library = ()=>`<div class="page-head"><h1>PBS 자료실</h1><p class="sub">${esc(CONTENT.name)} ${esc(CONTENT.version)}의 목차와 부록 자료입니다. ${esc(CONTENT.pageNote)}됩니다.</p></div>
   <div class="lib-stack">
-    <section aria-labelledby="tocH"><h2 class="sec-h" id="tocH">자료집 목차</h2><div class="toc">${tocHTML()}</div></section>
+    <section aria-labelledby="tocH"><h2 class="sec-h" id="tocH">길라잡이 목차</h2><div class="toc">${tocHTML()}</div></section>
     <section aria-labelledby="formH"><h2 class="sec-h" id="formH">부록 자료 내려받기</h2>
       <p class="small muted">카드를 누르면 한글 원본이 담긴 압축 파일을 내려받아요. 부록 2·5~8은 한글 원본 파일 하나에 함께 담겨 있어 부록 전체 파일을 내려받습니다. 학생 기록이 서식에 자동으로 들어가지 않습니다.</p>
       <div class="fgrid">${FORMS.filter(f=>f.card).map(formCard).join("")}</div>
@@ -2325,7 +2325,7 @@ VIEWS.security = ()=>{
      <p class="small muted">개별 기록은 누적기록에서, 학생별 기록은 학생 관리에서 지울 수 있어요. 아래 버튼은 이 기기의 학생·기록·임시저장·암호를 모두 지웁니다.</p>
      <button class="btn danger" type="button" data-act="wipeAll" ${state.vault?"":"disabled"}>${ic("trash","sm")}이 기기의 기록 모두 삭제</button></div>`;
   const info = `<div class="sec-card"><h2><span class="ib">${ic("shield")}</span>안내와 버전</h2>
-     <dl class="kv"><dt>앱</dt><dd>${esc(APP_VERSION)}</dd><dt>자료집</dt><dd>${esc(CONTENT.version)} · ${esc(CONTENT.index)}</dd><dt>저장 방식</dt><dd>${DB.ok?"IndexedDB · AES-GCM 256":"메모리 (이 창을 닫으면 사라짐)"}</dd><dt>키 파생</dt><dd>PBKDF2-SHA256 · ${ITER.toLocaleString()}회</dd></dl>
+     <dl class="kv"><dt>앱</dt><dd>${esc(APP_VERSION)}</dd><dt>길라잡이</dt><dd>${esc(CONTENT.version)} · ${esc(CONTENT.index)}</dd><dt>저장 방식</dt><dd>${DB.ok?"IndexedDB · AES-GCM 256":"메모리 (이 창을 닫으면 사라짐)"}</dd><dt>키 파생</dt><dd>PBKDF2-SHA256 · ${ITER.toLocaleString()}회</dd></dl>
      <a class="btn ghost" href="#privacy">${ic("eye","sm")}개인정보 보호 안내 다시 보기</a></div>`;
   return `<div class="page-head"><h1>설정·보안</h1><p class="sub">잠금, 백업과 복원, 삭제를 관리합니다. 모든 작업은 이 기기 안에서만 이루어져요.</p></div>
    <div class="sec-grid">${lockCard}${info}${backup}${restore}${danger}</div>`;
