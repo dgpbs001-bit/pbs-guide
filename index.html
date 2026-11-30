@@ -1171,6 +1171,7 @@ body{overflow-x:clip}
 .rp-recs thead th{vertical-align:middle;font-size:10px}
 .rp-recs td.nw{white-space:nowrap}
 .rp-recs tbody tr:nth-child(even) td{background:#F9FAFB}
+.rp i.md{display:inline-block;width:2.4px;height:2.4px;margin:0 1.6px;border-radius:50%;background:currentColor;vertical-align:middle;position:relative;top:-1px}
 .rp-foot{position:absolute;left:50px;right:50px;bottom:24px;display:flex;justify-content:space-between;gap:12px;padding-top:6px;border-top:1px solid #D1D5DB;font-size:9px;color:#6B7280}
 </style>
 
@@ -2689,6 +2690,8 @@ async function buildXlsx(rs){
   return {name:`pbs-abc-records-${fileStamp()}.xlsx`, mime, data:new Blob([X.write(wb,{bookType:"xlsx",type:"array"})],{type:mime})};
 }
 /* ---------- PDF: 학생별 개별 보고서 (1쪽 통계 보고, 2쪽 누적 기록) ---------- */
+// html2canvas가 가운뎃점(·) 글리프 폭을 화면과 다르게 그려 뒤에 빈칸이 생기므로, PDF 쪽에서는 점을 도형으로 바꾼다
+function rpDots(html){ return html.replace(/·/g,'<i class="md" aria-hidden="true"></i>'); }
 function rpDate(d){ if(!d) return ""; const [y,m,dd]=d.split("-").map(Number); return `${y}. ${m}. ${dd}.`; }
 function rpShort(d){ if(!d) return ""; const [,m,dd]=d.split("-").map(Number); return `${m}.${dd}.`; }
 function rpCut(t,n){ t=String(t||""); return t.length>n ? t.slice(0,n-1)+"…" : t; }
@@ -2765,11 +2768,11 @@ async function buildPdf(rs){
     const pages=[];
     for(const sid of sids){
       const stu=stuById(sid)||{code:"학생 미상"}; const mine=rs.filter(r=>r.studentId===sid);
-      if(withStats){ host.insertAdjacentHTML("beforeend",rpStatsPage(stu,mine,per)); pages.push(host.lastElementChild); }
+      if(withStats){ host.insertAdjacentHTML("beforeend",rpDots(rpStatsPage(stu,mine,per))); pages.push(host.lastElementChild); }
       // 누적 기록: 쪽이 차면 다음 쪽으로 이어서 (표 머리 반복)
       const rp=rpRecordsPage(stu,mine,0,0); let rest=rp.rows.slice(), cont=false; const mineP=pages.length-(withStats?1:0);
       while(rest.length){
-        host.insertAdjacentHTML("beforeend",rp.html(rest,cont)); const pg=host.lastElementChild;
+        host.insertAdjacentHTML("beforeend",rpDots(rp.html(rest,cont))); const pg=host.lastElementChild;
         const foot=pg.querySelector(".rp-foot"), body=pg.querySelector(".rp-recs tbody");
         const fits=()=>{ const notes=[...pg.querySelectorAll(".rp-note")]; const last=notes[notes.length-1]||pg.querySelector(".rp-recs"); return last.offsetTop+last.offsetHeight <= foot.offsetTop-6; };
         let k=rest.length; while(k>1 && !fits()){ body.lastElementChild.remove(); k--; }
