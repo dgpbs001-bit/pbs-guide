@@ -1123,6 +1123,55 @@ body{overflow-x:clip}
 .pdf-page .st-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pdf-page .st-chains li{flex-direction:row;align-items:center}
 .pdf-page .st-flow em{white-space:nowrap}
+
+/* ===== PDF 개별 보고서 (html2canvas용: hex 색, 고정 배치) ===== */
+.rp{--rp-fs:10.5px;padding:46px 50px 56px;font-family:var(--f-body);color:#111827;font-size:11.5px;line-height:1.5;letter-spacing:0}
+.rp *{letter-spacing:0}
+.rp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:10px;border-bottom:2.5px solid #1F2937}
+.rp-kicker{margin:0;font-size:10.5px;font-weight:700;color:#374151}
+.rp h1{margin:2px 0 2px;font-family:var(--f-body);font-size:22px;font-weight:800;color:#111827}
+.rp-sub{margin:0;font-size:12px;font-weight:700;color:#24406A}
+.rp-stamp{flex:none;border:2px solid #B42318;color:#B42318;border-radius:6px;padding:5px 10px;text-align:center;font-size:13px;font-weight:800;line-height:1.25}
+.rp-stamp small{display:block;font-size:9.5px;font-weight:700}
+.rp table{width:100%;border-collapse:collapse}
+.rp-info{margin-top:12px;border-top:1.5px solid #1F2937;border-bottom:1.5px solid #1F2937}
+.rp-info th,.rp-info td{border:1px solid #9CA3AF;padding:5px 8px;font-size:11.5px;text-align:left}
+.rp-info th{width:76px;background:#F3F4F6;font-weight:700;color:#1F2937;border-left:0}
+.rp-info td:last-child{border-right:0}
+.rp-sign{text-align:right!important;color:#9CA3AF}
+.rp-h{margin:13px 0 5px;font-size:12.5px;font-weight:800;color:#111827}
+.rp-grid th,.rp-grid td{border:1px solid #9CA3AF;padding:4px 7px;font-size:11px;vertical-align:middle}
+.rp-grid thead th{background:#E8ECF3;font-weight:700;color:#1F2937;text-align:center;border-top:1.5px solid #1F2937}
+.rp-grid tbody tr:last-child td,.rp-grid tbody tr:last-child th{border-bottom:1.5px solid #1F2937}
+.rp-grid th small{display:block;font-size:9.5px;font-weight:600;color:#4B5563}
+.rp-sum td{text-align:center;font-size:13px;font-weight:800;padding:6px}
+.rp td.c{text-align:center}
+.rp-cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.rp-cols2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.rp-mini{border-top:1.5px solid #1F2937;border-bottom:1.5px solid #1F2937}
+.rp-mini caption{text-align:left;font-size:11px;font-weight:800;padding:0 0 4px;color:#1F2937}
+.rp-mini caption b{display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;border-radius:4px;margin-right:5px;font-size:10px;color:#FFFFFF}
+.rp-mini th,.rp-mini td{height:22px;padding:3px 4px;border-bottom:1px solid #E5E7EB;font-size:10.5px}
+.rp-mini th{text-align:left;font-weight:600;color:#1F2937;width:40%}
+.rp-bar{width:32%}
+.rp-bar i{display:block;height:8px;border-radius:2px}
+.rp-n{text-align:right;font-weight:800;white-space:nowrap;width:28%}
+.rp-n small{font-weight:600;color:#6B7280;font-size:9.5px}
+.rp .ka{background:#24406A}.rp .kb{background:#B77AA6}.rp .kc{background:#3F6759}.rp .kp{background:#9CA3AF}
+.rp-none{color:#6B7280;text-align:center;padding:8px!important;font-size:10.5px}
+.rp-box{border:1px solid #9CA3AF;border-top:1.5px solid #1F2937;border-bottom:1.5px solid #1F2937;margin:0;padding:8px}
+.rp-opinion{height:108px;background:repeating-linear-gradient(180deg,#FFFFFF 0,#FFFFFF 23px,#E5E7EB 23px,#E5E7EB 24px)}
+.rp-opinion span{font-size:9.5px;color:#9CA3AF}
+.rp-cmp th,.rp-cmp td{font-size:10.5px}
+.rp-cmp tbody th{background:#F9FAFB;text-align:left;font-weight:700}
+.rp-note{margin:9px 0 0;font-size:9.5px;line-height:1.5;color:#4B5563}
+.rp-line{margin:12px 0 8px;font-size:11.5px;color:#1F2937}
+.rp-line b{font-weight:800;margin-right:4px}
+.rp-recs th,.rp-recs td{font-size:var(--rp-fs);line-height:1.42;padding:4px 5px;vertical-align:top;word-break:keep-all;overflow-wrap:break-word}
+.rp-recs thead th{vertical-align:middle;font-size:10px}
+.rp-recs td.nw{white-space:nowrap}
+.rp-recs tbody tr:nth-child(even) td{background:#F9FAFB}
+.rp-foot{position:absolute;left:50px;right:50px;bottom:24px;display:flex;justify-content:space-between;gap:12px;padding-top:6px;border-top:1px solid #D1D5DB;font-size:9px;color:#6B7280}
 </style>
 
 <header class="top">
@@ -2610,10 +2659,11 @@ function exportBody(){
       <div class="field"><label for="exTo" class="small">종료일</label><input type="date" id="exTo" class="inp" data-ex="to" value="${esc(ex.to)}"></div>
     </div>
     <p class="small" id="exCount" aria-live="polite"></p>
+    ${ex.fmt==="pdf"?`<p class="small muted">PDF는 위기행동관리팀 정기 보고에 쓸 수 있는 학생별 개별 보고서로 만들어집니다. 전체 학생을 고르면 학생마다 차례로 들어가요.</p>`:""}
     <fieldset class="st-opt"><legend>통계 시각화</legend>
       <div class="st-opt-row">
-        <label class="st-radio"><input type="radio" name="exStats" value="yes" data-ex="stats" ${ex.stats!=="no"?"checked":""}><span><b>넣기</b><small>${ex.fmt==="pdf"?"첫 쪽에 통계 그래프를 넣고, 기록은 다음 쪽부터 이어져요.":"'통계' 시트에 항목별 개수와 막대 표시를 넣어요."}</small></span></label>
-        <label class="st-radio"><input type="radio" name="exStats" value="no" data-ex="stats" ${ex.stats==="no"?"checked":""}><span><b>넣지 않기</b><small>기록 목록만 내보내요.</small></span></label>
+        <label class="st-radio"><input type="radio" name="exStats" value="yes" data-ex="stats" ${ex.stats!=="no"?"checked":""}><span><b>넣기</b><small>${ex.fmt==="pdf"?"학생별 개별 보고서로 1쪽 통계 보고, 2쪽 누적 기록을 만들어요.":"'통계' 시트에 항목별 개수와 막대 표시를 넣어요."}</small></span></label>
+        <label class="st-radio"><input type="radio" name="exStats" value="no" data-ex="stats" ${ex.stats==="no"?"checked":""}><span><b>넣지 않기</b><small>${ex.fmt==="pdf"?"학생별 누적 기록 한 쪽만 만들어요.":"기록 목록만 내보내요."}</small></span></label>
       </div>
     </fieldset>
     <div class="sample-banner">${ic("alert","sm")}<span><b>암호화되지 않은 파일이에요.</b> 파일을 여는 사람은 누구나 학생 코드와 관찰 내용을 볼 수 있어요. 공용 PC에 남기지 말고 쓴 뒤에는 지우세요. 이 파일로는 복원할 수 없어요.</span></div>
@@ -2638,52 +2688,106 @@ async function buildXlsx(rs){
   const mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
   return {name:`pbs-abc-records-${fileStamp()}.xlsx`, mime, data:new Blob([X.write(wb,{bookType:"xlsx",type:"array"})],{type:mime})};
 }
+/* ---------- PDF: 학생별 개별 보고서 (1쪽 통계 보고, 2쪽 누적 기록) ---------- */
+function rpDate(d){ if(!d) return ""; const [y,m,dd]=d.split("-").map(Number); return `${y}. ${m}. ${dd}.`; }
+function rpShort(d){ if(!d) return ""; const [,m,dd]=d.split("-").map(Number); return `${m}.${dd}.`; }
+function rpCut(t,n){ t=String(t||""); return t.length>n ? t.slice(0,n-1)+"…" : t; }
+function rpHead(stu, title, sub){
+  return `<div class="rp-top"><div><p class="rp-kicker">위기행동관리팀 정기 보고 · 학생 개별 보고</p><h1>${title}</h1><p class="rp-sub">${sub}</p></div><div class="rp-stamp">취급 주의<small>학생 개인정보 포함</small></div></div>`;
+}
+function rpFoot(stu, n, total){ return `<div class="rp-foot"><span>「다:행 긍정행동」 온라인 플랫폼에서 작성 · 암호화되지 않은 문서이므로 보고 후 안전하게 보관·파기하세요.</span><span>${esc(stu.code||"")} · ${n} / ${total}</span></div>`; }
+function rpBars(items, n, cls){ const max=Math.max(1,...items.map(x=>x[1])); return items.length ? items.map(([k,v])=>`<tr><th>${esc(rpCut(k,18))}</th><td class="rp-bar"><i class="${cls}" style="width:${Math.max(3,v/max*100).toFixed(1)}%"></i></td><td class="rp-n">${v}<small>${n?` (${Math.round(v/n*100)}%)`:""}</small></td></tr>`).join("") : `<tr><td colspan="3" class="rp-none">해당 없음</td></tr>`; }
+function rpStatsPage(stu, rs, total){
+  const s=statsData(rs); const f1=v=>v==null?"—":(Math.round(v*10)/10).toString();
+  const strong=s.ints[3]||0;
+  const chains=s.chains.slice(0,3);
+  const cmp=s.cmp;
+  const d=(a,b)=>{ if(a==null||b==null) return "—"; const x=Math.round((b-a)*10)/10; return x===0?"변화 없음":(x<0?`▼ ${Math.abs(x)} 감소`:`▲ ${x} 증가`); };
+  return `<div class="pdf-page rp">
+  ${rpHead(stu,"학생 행동 관찰 개별 보고서","1. 통계 보고 — ABC 관찰 기록 요약")}
+  <table class="rp-info"><tbody>
+    <tr><th>학생 코드</th><td>${esc(stu.code||"")}</td><th>별칭</th><td>${esc(stu.alias||"")}</td></tr>
+    <tr><th>보고 기간</th><td>${esc(rpDate(s.first))} ~ ${esc(rpDate(s.last))} (${s.span}일)</td><th>기록 건수</th><td>${s.n}건</td></tr>
+    <tr><th>학교명</th><td></td><th>작성자</th><td class="rp-sign">(서명)</td></tr>
+    <tr><th>작성일</th><td>${esc(rpDate(isoD(new Date())))}</td><th>보고처</th><td>위기행동관리팀</td></tr>
+  </tbody></table>
+  <h2 class="rp-h">1) 요약</h2>
+  <table class="rp-grid rp-sum"><thead><tr><th>기록 건수</th><th>평균 강도 (1~3)</th><th>평균 빈도</th><th>평균 지속시간</th><th>강함(3) 기록</th></tr></thead>
+    <tbody><tr><td>${s.n}건</td><td>${f1(s.intAvg)}</td><td>${s.freqN?f1(s.freqSum/s.freqN)+"회":"—"}</td><td>${s.durAvg==null?"—":f1(s.durAvg)+"분"}</td><td>${strong}건</td></tr></tbody></table>
+  <h2 class="rp-h">2) 반복된 행동 흐름 (선행사건 → 행동 → 후속결과)</h2>
+  <table class="rp-grid rp-flow"><thead><tr><th style="width:40px">순위</th><th>선행사건(A)</th><th>행동(B)</th><th>후속결과(C)</th><th style="width:86px">횟수</th></tr></thead>
+    <tbody>${chains.length?chains.map(([[a,b,c],v],i)=>`<tr><td class="c">${i+1}</td><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td><td class="c">${v}회 (${Math.round(v/s.n*100)}%)</td></tr>`).join(""):`<tr><td colspan="5" class="rp-none">A·B·C를 모두 빠른 선택으로 고른 기록이 없습니다.</td></tr>`}</tbody></table>
+  <h2 class="rp-h">3) 항목별 빈도 (상위 4개)</h2>
+  <div class="rp-cols3">
+    <table class="rp-mini"><caption><b class="ka">A</b>선행사건</caption><tbody>${rpBars(s.a.slice(0,4),s.n,"ka")}</tbody></table>
+    <table class="rp-mini"><caption><b class="kb">B</b>행동</caption><tbody>${rpBars(s.b.slice(0,4),s.n,"kb")}</tbody></table>
+    <table class="rp-mini"><caption><b class="kc">C</b>후속결과</caption><tbody>${rpBars(s.c.slice(0,4),s.n,"kc")}</tbody></table>
+  </div>
+  <h2 class="rp-h">4) 발생 시간대·요일·장소</h2>
+  <div class="rp-cols3">
+    <table class="rp-mini"><caption>시간대 (관찰 시각)</caption><tbody>${rpBars(s.tb,0,"kp")}</tbody></table>
+    <table class="rp-mini"><caption>요일</caption><tbody>${rpBars(s.wdays,0,"kp")}</tbody></table>
+    <table class="rp-mini"><caption>장소 (상위 4개)</caption><tbody>${rpBars(s.place.slice(0,4),s.n,"kp")}</tbody></table>
+  </div>
+  <div class="rp-cols2">
+    <div><h2 class="rp-h">5) 처음과 최근 비교</h2>
+      ${cmp?`<table class="rp-grid rp-cmp"><thead><tr><th>구분</th><th>처음 ${cmp.h}건<small>${esc(rpShort(cmp.eFrom))}~${esc(rpShort(cmp.eTo))}</small></th><th>최근 ${cmp.h}건<small>${esc(rpShort(cmp.lFrom))}~${esc(rpShort(cmp.lTo))}</small></th><th>변화</th></tr></thead><tbody>${cmp.rows.map(([k,a,b,u])=>`<tr><th>${k}</th><td class="c">${a==null?"—":f1(a)+u}</td><td class="c">${b==null?"—":f1(b)+u}</td><td class="c">${d(a,b)}</td></tr>`).join("")}</tbody></table>`:`<p class="rp-box rp-none">기록이 4건 이상일 때 비교합니다. (현재 ${s.n}건)</p>`}
+    </div>
+    <div><h2 class="rp-h">6) 담당 교사 의견</h2><div class="rp-box rp-opinion"><span>지원 내용·변화·협의 요청 사항</span></div></div>
+  </div>
+  <p class="rp-note">※ 비율은 기록 ${s.n}건 대비이며, 한 기록에 여러 항목을 고를 수 있어 합이 100%를 넘을 수 있습니다. A·B·C 항목은 빠른 선택으로 고른 것만 집계합니다. 이 통계는 기록의 경향을 보여 주는 참고 자료이며 행동의 기능이나 지원 단계를 판정하지 않습니다.</p>
+  ${rpFoot(stu,1,total)}
+</div>`;
+}
+function rpRecordsPage(stu, rs, n, total){
+  const ord=rs.slice().sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
+  const rows=ord.map((r,i)=>{ const x=recRow(r); const ind=[r.freq!==""?`${r.freq}회`:"", r.dur!==""?`${r.dur}분`:"", r.intensity?`강도 ${r.intensity}`:""].filter(Boolean).join(" · ");
+    return `<tr><td class="c">${i+1}</td><td class="c nw">${esc(rpShort(r.date))}<br>${esc(r.time||"")}</td><td>${esc([r.place,r.activity].filter(Boolean).join(" · "))}</td><td>${esc(rpCut(x.a||"—",120))}</td><td>${esc(rpCut(x.b||"—",120))}</td><td>${esc(rpCut(x.c||"—",120))}</td><td class="c">${esc(ind||"—")}</td></tr>`; });
+  const first=ord[0]?.date, last=ord[ord.length-1]?.date;
+  return { ord, rows, html:(shown, omitted)=>`<div class="pdf-page rp">
+  ${rpHead(stu,"학생 행동 관찰 개별 보고서","2. 누적 기록 — ABC 관찰 기록 목록")}
+  <p class="rp-line"><b>학생 코드</b> ${esc(stu.code||"")}${stu.alias?` (${esc(stu.alias)})`:""}　<b>보고 기간</b> ${esc(rpDate(first))} ~ ${esc(rpDate(last))}　<b>기록</b> ${ord.length}건</p>
+  <table class="rp-grid rp-recs"><colgroup><col style="width:30px"><col style="width:58px"><col style="width:84px"><col><col><col><col style="width:74px"></colgroup>
+    <thead><tr><th>번호</th><th>일시</th><th>장소·활동</th><th>선행사건(A)</th><th>행동(B)</th><th>후속결과(C)</th><th>빈도·지속·강도</th></tr></thead>
+    <tbody>${shown.join("")}</tbody></table>
+  ${omitted?`<p class="rp-note">※ 지면 관계로 앞쪽 기록 ${omitted}건(1~${omitted}번)은 생략했습니다. 전체 기록은 Excel로 내보내 확인하세요.</p>`:""}
+  <p class="rp-note">※ '관찰하지 못함'은 해당 장면을 직접 보지 못했음을 뜻합니다. 기록 내용은 관찰한 사실이며 해석을 포함하지 않도록 작성되었습니다.</p>
+  ${rpFoot(stu,n,total)}
+</div>` };
+}
 async function buildPdf(rs){
   await loadScript(LIBS.h2c); await loadScript(LIBS.jspdf);
   if(!window.html2canvas || !window.jspdf) throw new Error("lib");
-  const H=1123, BOTTOM=1123-70;
+  const H=1123;
   const host=document.createElement("div"); host.className="pdf-host"; host.setAttribute("aria-hidden","true"); document.body.append(host);
   try{
-    const pages=[]; const newPage=()=>{ const p=document.createElement("div"); p.className="pdf-page"; host.append(p); pages.push(p); return p; };
-    let page=newPage();
-    page.insertAdjacentHTML("beforeend",`<div class="pdf-head"><div class="pdf-brand">「다:행 긍정행동」 온라인 플랫폼</div><h1>ABC 관찰 기록</h1><div class="pdf-meta">${esc(scopeText())} · 기록 ${rs.length}건 · ${esc(fmtStamp(Date.now()))} 작성</div><div class="pdf-warn">암호화되지 않은 문서입니다. 학생을 알아볼 수 있는 정보가 들어 있을 수 있으니 안전하게 보관하고, 쓴 뒤에는 지워 주세요.</div></div>`);
-    if(state.exp.stats!=="no"){
-      const tmp=document.createElement("div"); tmp.innerHTML=statsHTML(rs); const parts=[...tmp.firstElementChild.children];
-      let sw=document.createElement("div"); sw.className="pdf-stats"; sw.innerHTML=`<h2 class="pdf-sec">누적기록 통계</h2><div class="stats"></div>`; page.append(sw);
-      for(const part of parts){ let box=sw.querySelector(".stats"); box.append(part);
-        if(sw.offsetTop+sw.offsetHeight>BOTTOM-8 && box.children.length>1){ part.remove(); page=newPage(); sw=document.createElement("div"); sw.className="pdf-stats"; sw.innerHTML=`<h2 class="pdf-sec">누적기록 통계 (이어서)</h2><div class="stats"></div>`; page.append(sw); sw.querySelector(".stats").append(part); } }
-      page=newPage(); page.insertAdjacentHTML("beforeend",`<h2 class="pdf-sec">관찰 기록 ${rs.length}건</h2>`);
-    }
-    let lastStu=null;
-    for(const r of rs){
-      const x=recRow(r);
-      const blk=document.createElement("div"); blk.className="pdf-rec";
-      const ctx=[r.place,r.activity].filter(Boolean).join(" · ");
-      const ind=[r.freq!==""?`빈도 ${esc(r.freq)}회`:"", r.dur!==""?`지속 ${esc(r.dur)}분`:"", x.ints?`강도 ${esc(x.ints)}`:""].filter(Boolean).join(" · ");
-      blk.innerHTML=`${r.studentId!==lastStu?`<div class="pdf-stu">${esc(x.s.code||"학생 미상")}${x.s.alias?` <span>${esc(x.s.alias)}</span>`:""}</div>`:""}
-        <div class="pdf-card"><div class="pdf-when"><b>${esc(fmtDateFull(r.date))} ${esc(r.time)}</b>${ctx?`<span>${esc(ctx)}</span>`:""}</div>
-        <div class="pdf-row"><i class="ka">A</i><p>${esc(x.a)||"—"}</p></div>
-        <div class="pdf-row"><i class="kb">B</i><p>${esc(x.b)||"—"}</p></div>
-        <div class="pdf-row"><i class="kc">C</i><p>${esc(x.c)||"—"}</p></div>
-        ${ind||x.types?`<div class="pdf-ind">${[ind,x.types?`행동 유형 ${esc(x.types)}`:""].filter(Boolean).join("  |  ")}</div>`:""}</div>`;
-      page.append(blk);
-      if(blk.offsetTop+blk.offsetHeight>BOTTOM && page.children.length>1){
-        blk.remove(); page=newPage();
-        if(r.studentId===lastStu && !blk.querySelector(".pdf-stu")) blk.insertAdjacentHTML("afterbegin",`<div class="pdf-stu">${esc(x.s.code||"학생 미상")} <span>(이어서)</span></div>`);
-        page.append(blk);
+    const withStats=state.exp.stats!=="no", per=withStats?2:1;
+    const sids=Array.from(new Set(rs.map(r=>r.studentId)));
+    const pages=[];
+    for(const sid of sids){
+      const stu=stuById(sid)||{code:"학생 미상"}; const mine=rs.filter(r=>r.studentId===sid);
+      if(withStats){ host.insertAdjacentHTML("beforeend",rpStatsPage(stu,mine,per)); pages.push(host.lastElementChild); }
+      // 누적 기록: 한 쪽에 들어가도록 글자 크기를 줄이고, 그래도 넘치면 앞쪽 기록부터 생략
+      const rp=rpRecordsPage(stu,mine,per,per); let done=false;
+      for(const fs of [10.5,10,9.5,9,8.5]){
+        host.insertAdjacentHTML("beforeend",rp.html(rp.rows,0)); let pg=host.lastElementChild; pg.style.setProperty("--rp-fs",fs+"px");
+        const fits=()=>{ const foot=pg.querySelector(".rp-foot"); const notes=[...pg.querySelectorAll(".rp-note")]; const last=notes[notes.length-1]||pg.querySelector(".rp-recs"); return last.offsetTop+last.offsetHeight <= foot.offsetTop-6; };
+        if(fits()){ pages.push(pg); done=true; break; }
+        if(fs===8.5){ let k=1; while(k<rp.rows.length){ pg.remove(); host.insertAdjacentHTML("beforeend",rp.html(rp.rows.slice(k),k)); pg=host.lastElementChild; pg.style.setProperty("--rp-fs",fs+"px"); pg.querySelectorAll(".rp-recs tbody tr").forEach((tr,i)=>{ tr.firstElementChild.textContent=k+i+1; }); if(fits()) break; k++; } pages.push(pg); done=true; break; }
+        pg.remove();
       }
-      lastStu=r.studentId;
+      if(!done) throw new Error("layout");
     }
-    pages.forEach((p,i)=>p.insertAdjacentHTML("beforeend",`<div class="pdf-foot"><span>「다:행 긍정행동」 온라인 플랫폼 · 암호화되지 않은 문서</span><span>${i+1} / ${pages.length}</span></div>`));
     if(document.fonts && document.fonts.ready) await document.fonts.ready;
     const { jsPDF } = window.jspdf; const pdf=new jsPDF({unit:"pt",format:"a4",compress:true});
     for(let i=0;i<pages.length;i++){
       const cv=await window.html2canvas(pages[i],{scale:2,backgroundColor:"#ffffff",logging:false,width:794,height:H,windowWidth:794,scrollX:0,scrollY:0,onclone:(doc)=>{ const h=doc.querySelector(".pdf-host"); if(h){ h.style.left="0"; h.style.zIndex="0"; } }});
       if(i) pdf.addPage();
-      pdf.addImage(cv.toDataURL("image/jpeg",0.9),"JPEG",0,0,595.28,841.89);
+      pdf.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",0,0,595.28,841.89);
     }
-    pdf.setProperties({title:"ABC 관찰 기록", creator:"「다:행 긍정행동」 온라인 플랫폼"});
-    return {name:`pbs-abc-records-${fileStamp()}.pdf`, mime:"application/pdf", data:pdf.output("blob")};
+    pdf.setProperties({title:"학생 행동 관찰 개별 보고서", creator:"「다:행 긍정행동」 온라인 플랫폼"});
+    const one = sids.length===1 ? (stuById(sids[0])||{}).code||"" : `학생${sids.length}명`;
+    return {name:`행동관찰보고-${one}-${fileStamp()}.pdf`, mime:"application/pdf", data:pdf.output("blob")};
   } finally { host.remove(); }
 }
 async function restoreCheck(){
