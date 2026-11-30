@@ -1115,6 +1115,14 @@ body{overflow-x:clip}
 .pdf-page .st-col.peak i{background:#8A4B7A}
 .pdf-page i.i1{background:#DDE9E4;box-shadow:inset 0 0 0 1px #9DB8AE}
 .pdf-page i.none{box-shadow:inset 0 0 0 1px #E1E3EB}
+
+/* PDF 쪽은 화면 너비(794px)에 따른 반응형 규칙과 무관하게 고정 배치 */
+.pdf-page{letter-spacing:0}
+.pdf-page *{letter-spacing:inherit}
+.pdf-page .st-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pdf-page .st-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pdf-page .st-chains li{flex-direction:row;align-items:center}
+.pdf-page .st-flow em{white-space:nowrap}
 </style>
 
 <header class="top">
@@ -2643,7 +2651,7 @@ async function buildPdf(rs){
       const tmp=document.createElement("div"); tmp.innerHTML=statsHTML(rs); const parts=[...tmp.firstElementChild.children];
       let sw=document.createElement("div"); sw.className="pdf-stats"; sw.innerHTML=`<h2 class="pdf-sec">누적기록 통계</h2><div class="stats"></div>`; page.append(sw);
       for(const part of parts){ let box=sw.querySelector(".stats"); box.append(part);
-        if(sw.offsetTop+sw.offsetHeight>BOTTOM && box.children.length>1){ part.remove(); page=newPage(); sw=document.createElement("div"); sw.className="pdf-stats"; sw.innerHTML=`<h2 class="pdf-sec">누적기록 통계 (이어서)</h2><div class="stats"></div>`; page.append(sw); sw.querySelector(".stats").append(part); } }
+        if(sw.offsetTop+sw.offsetHeight>BOTTOM-8 && box.children.length>1){ part.remove(); page=newPage(); sw=document.createElement("div"); sw.className="pdf-stats"; sw.innerHTML=`<h2 class="pdf-sec">누적기록 통계 (이어서)</h2><div class="stats"></div>`; page.append(sw); sw.querySelector(".stats").append(part); } }
       page=newPage(); page.insertAdjacentHTML("beforeend",`<h2 class="pdf-sec">관찰 기록 ${rs.length}건</h2>`);
     }
     let lastStu=null;
