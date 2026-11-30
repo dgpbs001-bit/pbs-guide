@@ -2695,7 +2695,7 @@ function rpCut(t,n){ t=String(t||""); return t.length>n ? t.slice(0,n-1)+"…" :
 function rpHead(stu, title, sub){
   return `<div class="rp-top"><div><p class="rp-kicker">위기행동관리팀 정기 보고 · 학생 개별 보고</p><h1>${title}</h1><p class="rp-sub">${sub}</p></div><div class="rp-stamp">취급 주의<small>학생 개인정보 포함</small></div></div>`;
 }
-function rpFoot(stu, n, total){ return `<div class="rp-foot"><span>「다:행 긍정행동」 온라인 플랫폼에서 작성 · 암호화되지 않은 문서이므로 보고 후 안전하게 보관·파기하세요.</span><span>${esc(stu.code||"")} · ${n} / ${total}</span></div>`; }
+function rpFoot(stu, n, total){ return `<div class="rp-foot"><span>「다:행 긍정행동」 온라인 플랫폼 · 학생 개인정보가 담긴 문서입니다. 열람·보관·파기에 유의해 주세요.</span><span>${esc(stu.code||"")} · ${n} / ${total}</span></div>`; }
 function rpBars(items, n, cls){ const max=Math.max(1,...items.map(x=>x[1])); return items.length ? items.map(([k,v])=>`<tr><th>${esc(rpCut(k,18))}</th><td class="rp-bar"><i class="${cls}" style="width:${Math.max(3,v/max*100).toFixed(1)}%"></i></td><td class="rp-n">${v}<small>${n?` (${Math.round(v/n*100)}%)`:""}</small></td></tr>`).join("") : `<tr><td colspan="3" class="rp-none">해당 없음</td></tr>`; }
 function rpStatsPage(stu, rs, total){
   const s=statsData(rs); const f1=v=>v==null?"—":(Math.round(v*10)/10).toString();
