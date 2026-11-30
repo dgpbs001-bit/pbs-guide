@@ -1078,6 +1078,37 @@ i.i1{background:var(--teal-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,va
 .pdf-stats .st-foot{font-size:11px}
 @media (min-width:1081px){.intro-poster{margin-right:16px}}
 body{overflow-x:clip}
+
+.st-chains{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.st-chains li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--sunk)}
+.st-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1;min-width:0}
+.st-flow em{font-style:normal;font-size:13.5px;font-weight:700;padding:5px 10px;border-radius:8px;line-height:1.3}
+.st-flow em.ka{background:var(--navy);color:var(--on-navy)}.st-flow em.kb{background:var(--mauve);color:var(--on-mauve)}.st-flow em.kc{background:var(--teal);color:var(--on-teal)}
+.st-flow>i{font-style:normal;color:var(--muted);font-weight:700}
+.st-chains b{font-size:15px;font-weight:800;white-space:nowrap;color:var(--ink)}.st-chains b small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.st-col.peak i{background:linear-gradient(180deg,color-mix(in srgb,var(--mauve-ink) 80%,#fff),var(--mauve-ink))}
+.st-col.peak b{color:var(--mauve-ink)}
+.st-card .st-cols{height:150px}
+.st-cmp{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+.st-cmp th,.st-cmp td{padding:8px 4px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+.st-cmp thead th{font-size:12px;font-weight:700;color:var(--muted)}
+.st-cmp tbody th{text-align:left;font-weight:700;color:var(--ink)}
+.st-cmp td{font-weight:700;color:var(--ink)}
+.st-d{font-size:12.5px;font-weight:800;color:var(--muted)}.st-d.down{color:var(--teal-ink)}.st-d.up{color:var(--mauve-ink)}
+.pdf-stats .st-chains li{padding:7px 10px}.pdf-stats .st-flow em{font-size:12px;padding:3px 8px}.pdf-stats .st-card .st-cols{height:110px}.pdf-stats .st-cmp{font-size:12px}.pdf-stats .st-cmp th,.pdf-stats .st-cmp td{padding:5px 3px}
+.pdf-page{--teal-ink:#335A4C}
+@media (max-width:600px){.st-chains li{flex-direction:column;align-items:flex-start;gap:6px}}
+
+.st-col span{letter-spacing:-.02em}
+.pdf-stats .st-kpis>div{padding:9px 12px}.pdf-stats .st-kpis b{font-size:22px}.pdf-stats .st-kpis span{font-size:11.5px}.pdf-stats .st-kpis em{font-size:11px}
+.pdf-stats .stats{gap:9px}.pdf-stats .st-grid3{gap:8px}.pdf-stats .st-card{padding:10px 12px}
+.pdf-stats .st-card h3{font-size:13px;margin-bottom:2px}.pdf-stats .st-sub{font-size:11px;margin-bottom:4px}
+.pdf-stats .st-chains{gap:5px;margin-top:6px}.pdf-stats .st-chains li{padding:5px 8px}.pdf-stats .st-chains b{font-size:12.5px}
+.pdf-stats .st-bars{margin-top:6px;gap:5px}.pdf-stats .st-track{height:7px}
+.pdf-stats .st-card .st-cols{height:92px}.pdf-stats .st-col{grid-template-rows:15px minmax(0,1fr) 18px}.pdf-stats .st-col b{font-size:10.5px}.pdf-stats .st-col span{font-size:9.5px;padding-top:3px}
+.pdf-stats .st-stack{height:14px;margin-top:8px}.pdf-stats .st-legend{margin-top:8px;gap:4px}.pdf-stats .st-legend li{font-size:12px}
+.pdf-stats .st-more,.pdf-stats .st-empty{font-size:11px;margin-top:6px}
+.pdf-stats .pdf-sec{margin:12px 0 8px}
 </style>
 
 <header class="top">
@@ -2207,7 +2238,24 @@ function statsData(rs){
   const ints=[0,0,0,0]; rs.forEach(r=>ints[r.intensity||0]++);
   const iv=rs.filter(r=>r.intensity).map(r=>r.intensity);
   const fq=rs.filter(r=>r.freq!==""&&!isNaN(+r.freq)).map(r=>+r.freq), du=rs.filter(r=>r.dur!==""&&!isNaN(+r.dur)).map(r=>+r.dur);
-  return { n:rs.length, first, last, span, unit, buckets, students:new Set(rs.map(r=>r.studentId)).size,
+  // A→B→C 흐름: 한 기록에 여러 항목이 있으면 각 조합을 따로 셈
+  const lbl=(BY,sec,r)=> r[sec].none ? ["관찰하지 못함"] : r[sec].tags.map(id=>(BY[id]||{}).label).filter(Boolean);
+  const chainList=[]; rs.forEach(r=>{ const A=lbl(A_BY,"a",r), B=lbl(B_BY,"b",r), C=lbl(C_BY,"c",r); if(!A.length||!B.length||!C.length) return; A.forEach(x=>B.forEach(y=>C.forEach(z=>chainList.push(x+"\u0001"+y+"\u0001"+z)))); });
+  const chains=countBy(chainList).map(([k,v])=>[k.split("\u0001"),v]);
+  const acList=[]; rs.forEach(r=>{ const A=lbl(A_BY,"a",r), C=lbl(C_BY,"c",r); A.forEach(x=>C.forEach(z=>acList.push(x+"\u0001"+z))); });
+  const pairs=countBy(acList).map(([k,v])=>[k.split("\u0001"),v]);
+  // 시간대·요일
+  const BANDS=[["~9시",0,540],["9~11시",540,660],["11~13시",660,780],["13~15시",780,900],["15시~",900,1440]];
+  const tb=BANDS.map(b=>[b[0],0]); rs.forEach(r=>{ if(!r.time) return; const [h,m]=r.time.split(":").map(Number); const t=h*60+m; const i=BANDS.findIndex(b=>t>=b[1]&&t<b[2]); if(i>=0) tb[i][1]++; });
+  const WD=["월","화","수","목","금","토","일"]; const wd=WD.map(w=>[w,0]); rs.forEach(r=>{ if(!r.date) return; wd[(D(r.date).getDay()+6)%7][1]++; });
+  const wdays = wd[5][1]||wd[6][1] ? wd : wd.slice(0,5);
+  // 처음과 최근 비교 (시간순으로 절반씩)
+  const ord=rs.slice().sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
+  const avg=(arr,f)=>{ const v=arr.map(f).filter(x=>x!==null&&x!==""&&!isNaN(+x)&&+x>0).map(Number); return v.length? v.reduce((a,b)=>a+b,0)/v.length : null; };
+  let cmp=null; if(ord.length>=4){ const h=Math.floor(ord.length/2), E=ord.slice(0,h), L=ord.slice(ord.length-h);
+    cmp={ h, eFrom:E[0].date, eTo:E[E.length-1].date, lFrom:L[0].date, lTo:L[L.length-1].date,
+      rows:[["평균 강도",avg(E,r=>r.intensity),avg(L,r=>r.intensity),""],["평균 빈도",avg(E,r=>r.freq),avg(L,r=>r.freq),"회"],["평균 지속시간",avg(E,r=>r.dur),avg(L,r=>r.dur),"분"]] }; }
+  return { n:rs.length, first, last, span, unit, buckets, students:new Set(rs.map(r=>r.studentId)).size, chains, pairs, tb, wdays, cmp,
     a:countBy(lab(A_BY,"a")), b:countBy(lab(B_BY,"b")), c:countBy(lab(C_BY,"c")),
     place:countBy(rs.map(r=>r.place||"미입력")), activity:countBy(rs.map(r=>r.activity||"미입력")),
     ints, intAvg: iv.length ? iv.reduce((x,y)=>x+y,0)/iv.length : null,
@@ -2219,6 +2267,19 @@ function stBars(title, items, cls, total, more){
   const top=items.slice(0,5), max=Math.max(1,...top.map(x=>x[1]));
   const body = top.length ? `<ol class="st-bars">${top.map(([k,v])=>`<li><span class="st-k">${esc(k)}</span><span class="st-track"><i class="${cls}" style="width:${Math.max(4,v/max*100).toFixed(1)}%"></i></span><b>${v}<small>${total?` · ${Math.round(v/total*100)}%`:""}</small></b></li>`).join("")}</ol>${items.length>5?`<p class="st-more">그 밖의 항목 ${items.length-5}개</p>`:""}` : `<p class="st-empty">빠른 선택으로 고른 항목이 없어요.</p>`;
   return `<section class="st-card"><h3>${title}</h3>${more?`<p class="st-sub">${more}</p>`:""}${body}</section>`;
+}
+function colCard(title, sub, items){
+  const max=Math.max(1,...items.map(x=>x[1])), top=Math.max(...items.map(x=>x[1]));
+  return `<section class="st-card"><h3>${title}</h3><p class="st-sub">${sub}</p><div class="st-cols" style="--n:${items.length}">${items.map(([k,v])=>`<div class="st-col${v&&v===top?" peak":""}"><b>${v||""}</b><i style="height:${(v/max*100).toFixed(1)}%"></i><span>${esc(k)}</span></div>`).join("")}</div></section>`;
+}
+function cmpCard(s){
+  if(!s.cmp) return `<section class="st-card"><h3>처음과 최근 비교</h3><p class="st-empty">기록이 4건 이상 모이면 앞쪽 기록과 최근 기록을 비교해 보여 줘요.</p></section>`;
+  const c=s.cmp, f=v=>v==null?"—":(Math.round(v*10)/10).toString();
+  const d=(a,b)=>{ if(a==null||b==null) return `<span class="st-d">—</span>`; const x=Math.round((b-a)*10)/10; return x===0?`<span class="st-d">변화 없음</span>`:`<span class="st-d ${x<0?"down":"up"}">${x<0?"▼":"▲"} ${Math.abs(x)}</span>`; };
+  const md=x=>{ const [,m,dd]=x.split("-").map(Number); return `${m}/${dd}`; };
+  return `<section class="st-card"><h3>처음과 최근 비교</h3><p class="st-sub">앞쪽 ${c.h}건(${md(c.eFrom)}~${md(c.eTo)})과 최근 ${c.h}건(${md(c.lFrom)}~${md(c.lTo)})</p>
+    <table class="st-cmp"><thead><tr><th></th><th>처음</th><th>최근</th><th>변화</th></tr></thead><tbody>${c.rows.map(([k,a,b,u])=>`<tr><th>${k}</th><td>${f(a)}${a==null?"":u}</td><td>${f(b)}${b==null?"":u}</td><td>${d(a,b)}</td></tr>`).join("")}</tbody></table>
+    <p class="st-more">기록에 입력한 값만 평균합니다. 기록을 남긴 횟수는 지도 효과와 다를 수 있어요.</p></section>`;
 }
 function statsHTML(rs){
   const s=statsData(rs);
@@ -2234,13 +2295,18 @@ function statsHTML(rs){
       <div><span>학생</span><b>${s.students}<small>명</small></b></div>
       <div><span>평균 강도</span><b>${s.intAvg==null?"—":s.intAvg.toFixed(1)}<small>${s.intAvg==null?"":" / 3"}</small></b>${s.durAvg!=null?`<em>평균 지속 ${s.durAvg.toFixed(1)}분</em>`:""}</div>
     </div>
-    <section class="st-card st-wide"><h3>시기별 기록 수</h3><p class="st-sub">${UNIT_LABEL[s.unit]}</p>
-      <div class="st-cols" style="--n:${per.length}">${per.map(([k,v],i)=>`<div class="st-col" title="${esc(bucketLabel(k,s.unit))} ${v}건"><b>${v||""}</b><i style="height:${(v/pmax*100).toFixed(1)}%"></i><span>${i%every===0?esc(bucketLabel(k,s.unit)):""}</span></div>`).join("")}</div>
+    <section class="st-card st-wide"><h3>자주 반복된 A → B → C 흐름</h3><p class="st-sub">같은 선행사건과 후속결과가 반복되면 행동의 기능을 짐작하는 단서가 됩니다.</p>
+      ${s.chains.length ? `<ol class="st-chains">${s.chains.slice(0,5).map(([[a,b,c],v])=>`<li><span class="st-flow"><em class="ka">${esc(a)}</em><i>→</i><em class="kb">${esc(b)}</em><i>→</i><em class="kc">${esc(c)}</em></span><b>${v}회<small> · ${Math.round(v/s.n*100)}%</small></b></li>`).join("")}</ol>${s.chains.length>5?`<p class="st-more">그 밖의 흐름 ${s.chains.length-5}개</p>`:""}` : `<p class="st-empty">A·B·C를 모두 빠른 선택으로 고른 기록이 없어요.</p>`}
     </section>
     <div class="st-grid3">
       ${stBars('<i class="st-key ka">A</i>자주 나타난 선행사건', s.a, "ka", s.n)}
       ${stBars('<i class="st-key kb">B</i>자주 나타난 행동', s.b, "kb", s.n)}
       ${stBars('<i class="st-key kc">C</i>자주 나타난 후속결과', s.c, "kc", s.n)}
+    </div>
+    <div class="st-grid3">
+      ${colCard("언제 일어났나요", "관찰 시각 기준", s.tb)}
+      ${colCard("요일별", "관찰 날짜 기준", s.wdays)}
+      ${cmpCard(s)}
     </div>
     <div class="st-grid3">
       ${stBars("장소", s.place, "kp", s.n)}
@@ -2250,14 +2316,17 @@ function statsHTML(rs){
         <ul class="st-legend">${[1,2,3,0].map(i=>`<li><i class="${INT_C[i]}"></i>${INT_L[i]}<b>${s.ints[i]}</b></li>`).join("")}</ul>
       </section>
     </div>
-    <p class="st-foot">비율은 기록 ${s.n}건 대비입니다. 한 기록에 여러 항목을 고를 수 있어 합이 100%를 넘을 수 있어요. 통계는 반복되는 상황을 찾는 참고 자료이며, 기능 가설은 기록과 면담을 함께 보고 세웁니다.</p>
+    <p class="st-foot">비율은 기록 ${s.n}건 대비입니다. 한 기록에 여러 항목을 고를 수 있어 합이 100%를 넘을 수 있어요. 통계는 반복되는 상황을 찾는 참고 자료이며, 기능 가설은 기록과 학생 면담을 함께 보고 세웁니다.</p>
   </div>`;
 }
 function statsAOA(rs){
   const s=statsData(rs); const bar=(v,max)=>v?"█".repeat(Math.max(1,Math.round(v/Math.max(1,max)*20))):"";
   const rows=[["「다:행 긍정행동」 온라인 플랫폼 · 누적기록 통계"],["범위",scopeText()],["기록 수",s.n],["관찰 기간",`${s.first} ~ ${s.last} (${s.span}일)`],["학생 수",s.students],["평균 강도",s.intAvg==null?"":Number(s.intAvg.toFixed(2))],["평균 지속시간(분)",s.durAvg==null?"":Number(s.durAvg.toFixed(1))],[]];
-  const block=(title,items,withPct=true)=>{ const max=Math.max(1,...items.map(x=>x[1])); rows.push([title,"건수",withPct?"비율":"","막대"]); items.forEach(([k,v])=>rows.push([k,v,withPct?Math.round(v/s.n*100)/100:"",bar(v,max)])); rows.push([]); };
-  block(`시기별 기록 수 (${UNIT_LABEL[s.unit]})`, s.buckets.map(([k,v])=>[k,v]), false);
+  const block=(title,items,withPct=true)=>{ const max=Math.max(1,...items.map(x=>x[1])); rows.push([title,"건수",withPct?"비율":"","막대"]); items.forEach(([k,v])=>rows.push([k,v,withPct?`${Math.round(v/s.n*100)}%`:"",bar(v,max)])); rows.push([]); };
+  block("자주 반복된 A → B → C 흐름", s.chains.slice(0,10).map(([[a,b,c],v])=>[`${a} → ${b} → ${c}`,v]));
+  block("자주 함께 나타난 A → C", s.pairs.slice(0,10).map(([[a,c],v])=>[`${a} → ${c}`,v]));
+  block("시간대 (관찰 시각 기준)", s.tb); block("요일 (관찰 날짜 기준)", s.wdays);
+  if(s.cmp){ const c=s.cmp, f=v=>v==null?"":Math.round(v*10)/10; rows.push([`처음과 최근 비교 (앞쪽 ${c.h}건 ${c.eFrom}~${c.eTo} / 최근 ${c.h}건 ${c.lFrom}~${c.lTo})`,"처음","최근","변화"]); c.rows.forEach(([k,a,b,u])=>rows.push([k+(u?`(${u})`:""),f(a),f(b),a!=null&&b!=null?Math.round((b-a)*10)/10:""])); rows.push([]); }
   block("A 선행사건",s.a); block("B 행동",s.b); block("C 후속결과",s.c); block("장소",s.place); block("활동",s.activity);
   block("강도",[1,2,3,0].map(i=>[i?`${i} · ${INTENSITY[i-1].label}`:"미입력",s.ints[i]]));
   rows.push(["안내","비율은 전체 기록 수 대비이며, 한 기록에 여러 항목을 고를 수 있어 합이 100%를 넘을 수 있습니다. 통계는 참고 자료이며 행동의 기능을 판정하지 않습니다."]);
@@ -2551,7 +2620,7 @@ async function buildXlsx(rs){
   const info=X.utils.aoa_to_sheet([["「다:행 긍정행동」 온라인 플랫폼 · ABC 관찰 기록"],["만든 날짜",fmtStamp(Date.now())],["범위",scopeText()],["기록 수",rs.length],["주의","이 파일은 암호화되어 있지 않습니다. 학생을 알아볼 수 있는 정보가 들어 있을 수 있으니 안전하게 보관하고 사용 후 삭제하세요."]]);
   info["!cols"]=[{wch:12},{wch:90}];
   const wb=X.utils.book_new(); X.utils.book_append_sheet(wb,ws,"관찰 기록"); X.utils.book_append_sheet(wb,ws2,"학생별 요약");
-  if(state.exp.stats!=="no"){ const st=X.utils.aoa_to_sheet(statsAOA(rs)); for(const k in st){ if(k[0]==="C" && st[k] && st[k].t==="n") st[k].z="0%"; } st["!cols"]=[{wch:30},{wch:8},{wch:8},{wch:24}]; X.utils.book_append_sheet(wb,st,"통계"); } X.utils.book_append_sheet(wb,info,"안내");
+  if(state.exp.stats!=="no"){ const st=X.utils.aoa_to_sheet(statsAOA(rs)); st["!cols"]=[{wch:46},{wch:8},{wch:8},{wch:24}]; X.utils.book_append_sheet(wb,st,"통계"); } X.utils.book_append_sheet(wb,info,"안내");
   const mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
   return {name:`pbs-abc-records-${fileStamp()}.xlsx`, mime, data:new Blob([X.write(wb,{bookType:"xlsx",type:"array"})],{type:mime})};
 }
@@ -2565,8 +2634,10 @@ async function buildPdf(rs){
     let page=newPage();
     page.insertAdjacentHTML("beforeend",`<div class="pdf-head"><div class="pdf-brand">「다:행 긍정행동」 온라인 플랫폼</div><h1>ABC 관찰 기록</h1><div class="pdf-meta">${esc(scopeText())} · 기록 ${rs.length}건 · ${esc(fmtStamp(Date.now()))} 작성</div><div class="pdf-warn">암호화되지 않은 문서입니다. 학생을 알아볼 수 있는 정보가 들어 있을 수 있으니 안전하게 보관하고, 쓴 뒤에는 지워 주세요.</div></div>`);
     if(state.exp.stats!=="no"){
-      const sw=document.createElement("div"); sw.className="pdf-stats"; sw.innerHTML=`<h2 class="pdf-sec">누적기록 통계</h2>${statsHTML(rs)}`; page.append(sw);
-      if(sw.offsetTop+sw.offsetHeight>BOTTOM){ sw.remove(); page=newPage(); page.append(sw); }
+      const tmp=document.createElement("div"); tmp.innerHTML=statsHTML(rs); const parts=[...tmp.firstElementChild.children];
+      let sw=document.createElement("div"); sw.className="pdf-stats"; sw.innerHTML=`<h2 class="pdf-sec">누적기록 통계</h2><div class="stats"></div>`; page.append(sw);
+      for(const part of parts){ let box=sw.querySelector(".stats"); box.append(part);
+        if(sw.offsetTop+sw.offsetHeight>BOTTOM && box.children.length>1){ part.remove(); page=newPage(); sw=document.createElement("div"); sw.className="pdf-stats"; sw.innerHTML=`<h2 class="pdf-sec">누적기록 통계 (이어서)</h2><div class="stats"></div>`; page.append(sw); sw.querySelector(".stats").append(part); } }
       page=newPage(); page.insertAdjacentHTML("beforeend",`<h2 class="pdf-sec">관찰 기록 ${rs.length}건</h2>`);
     }
     let lastStu=null;
