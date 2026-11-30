@@ -1019,6 +1019,65 @@ small,.tile span,.fc-desc,.mag-eg,.meter span,.radio span,.hint,.quote,.cloud sp
 .mag-eg{white-space:nowrap;font-size:clamp(16px,4.4vw,21px)}
 .fn-list b{white-space:nowrap}
 .rec-card .b,.rec-card .ctx{display:block}
+
+/* ===== 누적기록 통계 ===== */
+.hist-bar{display:flex;justify-content:flex-start;margin:0 0 18px}
+.hist-bar .tabs button{display:inline-flex;align-items:center;gap:6px}
+.st-note{margin-bottom:12px}
+.stats{display:grid;gap:18px}
+.st-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.st-kpis>div{padding:18px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--hair);box-shadow:var(--sh-1);display:grid;gap:2px}
+.st-kpis span{font-size:13px;font-weight:600;color:var(--muted)}
+.st-kpis b{font-family:var(--f-display);font-weight:400;font-size:34px;line-height:1.1;color:var(--navy-ink)}
+.st-kpis b small{font-family:var(--f-body);font-size:14px;font-weight:700;margin-left:3px;color:var(--muted)}
+.st-kpis em{font-style:normal;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.st-card{padding:20px 22px;border-radius:16px;background:var(--surface);border:1px solid var(--hair);box-shadow:var(--sh-1);min-width:0}
+.st-card h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:15.5px;font-weight:800;color:var(--ink)}
+.st-sub{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.st-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.st-key{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;font-style:normal;font-family:var(--f-display);font-size:14px}
+.st-key.ka{background:var(--navy);color:var(--on-navy)}.st-key.kb{background:var(--mauve);color:var(--on-mauve)}.st-key.kc{background:var(--teal);color:var(--on-teal)}
+.st-bars{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.st-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.st-k{grid-column:1/-1;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.st-track{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.st-track i{display:block;height:100%;border-radius:99px}
+.st-bars b{font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.st-bars b small{font-weight:600;color:var(--muted)}
+i.ka{background:var(--navy)}i.kb{background:var(--mauve)}i.kc{background:var(--teal)}i.kp{background:var(--caramel)}
+.st-more,.st-empty{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.st-cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(2px,.6vw,8px);align-items:end;height:190px;padding-top:6px}
+.st-col{display:grid;grid-template-rows:18px minmax(0,1fr) 22px;height:100%;text-align:center;min-width:0}
+.st-col b{font-size:12px;font-weight:700;color:var(--muted);align-self:end}
+.st-col i{align-self:end;width:min(100%,38px);justify-self:center;min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,color-mix(in srgb,var(--caramel) 85%,#fff),var(--caramel))}
+.st-col span{font-size:11.5px;color:var(--muted);white-space:nowrap;padding-top:5px;overflow:visible}
+.st-stack{display:flex;height:22px;border-radius:99px;overflow:hidden;background:var(--sunk);margin-top:16px}
+.st-stack i{display:block;height:100%}
+.st-legend{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.st-legend li{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.st-legend li i{width:12px;height:12px;border-radius:4px}
+.st-legend li b{margin-left:auto;font-weight:800}
+i.i1{background:var(--teal-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--teal) 40%,transparent)}i.i2{background:var(--caramel)}i.i3{background:var(--mauve-ink)}i.none{background:var(--sunk);box-shadow:inset 0 0 0 1px var(--hair)}
+.st-foot{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.st-opt{border:0;margin:6px 0 4px;padding:0}
+.st-opt legend{font-size:13px;font-weight:700;margin-bottom:8px;padding:0}
+.st-opt-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st-radio{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--hair);border-radius:12px;background:var(--surface);cursor:pointer}
+.st-radio:has(input:checked){border-color:color-mix(in srgb,var(--navy) 45%,transparent);background:color-mix(in srgb,var(--navy) 6%,var(--surface))}
+.st-radio input{margin-top:3px;accent-color:var(--navy)}
+.st-radio span{display:grid;gap:2px}.st-radio b{font-size:14px}.st-radio small{font-size:12.5px;color:var(--muted);line-height:1.45}
+@media (max-width:900px){.st-grid3{grid-template-columns:1fr 1fr}.st-kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.st-grid3{grid-template-columns:1fr}.st-opt-row{grid-template-columns:1fr}.st-cols{height:150px}.st-col span{font-size:10px}}
+/* PDF 안의 통계: 밝은 색으로 고정 */
+.pdf-page{--surface:#FFFFFF;--sunk:#F1F2F6;--ink:#1E2A40;--muted:#5C6579;--hair:#E1E3EB;--navy:#24406A;--navy-ink:#24406A;--on-navy:#FFFFFF;--mauve:#D6A9CB;--mauve-ink:#8A4B7A;--on-mauve:#3A1C31;--teal:#3F6759;--teal-soft:#DDE9E4;--on-teal:#FFFFFF;--caramel:#D09A5A;--sh-1:none}
+.pdf-sec{margin:18px 0 10px;font-size:16px;font-weight:800;color:#24406A}
+.pdf-stats .stats{gap:12px}
+.pdf-stats .st-kpis{gap:10px}.pdf-stats .st-kpis>div{padding:12px 14px}.pdf-stats .st-kpis b{font-size:26px}
+.pdf-stats .st-card{padding:14px 16px}.pdf-stats .st-grid3{gap:10px}
+.pdf-stats .st-cols{height:150px}.pdf-stats .st-k{font-size:12px}.pdf-stats .st-bars{gap:7px}.pdf-stats .st-bars b{font-size:12px}
+.pdf-stats .st-foot{font-size:11px}
+@media (min-width:1081px){.intro-poster{margin-right:16px}}
+body{overflow-x:clip}
 </style>
 
 <header class="top">
@@ -1029,7 +1088,7 @@ small,.tile span,.fc-desc,.mag-eg,.meter span,.radio span,.hint,.quote,.cloud sp
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#search" data-nav="search"><svg class="ico sm"><use href="#i-search"/></svg>PBS 검색</a>
-      <a href="#record" data-nav="record"><svg class="ico sm"><use href="#i-pen"/></svg>ABC 기록</a>
+      <a href="#record" data-nav="record"><svg class="ico sm"><use href="#i-pen"/></svg>ABC 관찰 기록</a>
       <a href="#students" data-nav="students"><svg class="ico sm"><use href="#i-users"/></svg>학생 관리</a>
       <a href="#history" data-nav="history"><svg class="ico sm"><use href="#i-list"/></svg>누적기록</a>
       <a href="#library" data-nav="library"><svg class="ico sm"><use href="#i-book"/></svg>자료실</a>
@@ -1066,7 +1125,7 @@ small,.tile span,.fc-desc,.mag-eg,.meter span,.radio span,.hint,.quote,.cloud sp
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 010 6.4M18 14.8c1.8.7 3 2.5 3.5 5.2"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 014 18.5v-13z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-3"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M9 12l2 2 4-4"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></symbol>
   <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 017.6-1.7"/></symbol>
@@ -1109,7 +1168,7 @@ const CATS = {
   aggr:{label:"공격행동·분노조절의 어려움", short:"공격행동·분노조절"},
   smart:{label:"스마트기기 과몰입 및 온라인 관계 문제", short:"스마트기기·온라인"}
 };
-/* 행동 형태: cat이 있는 항목은 길라잡이 사례와 연결, 없는 항목은 ABC 기록 빠른 선택용 */
+/* 행동 형태: cat이 있는 항목은 길라잡이 사례와 연결, 없는 항목은 ABC 관찰 기록 빠른 선택용 */
 const TYPES = {
   throw:{label:"물건 던지기", hint:"학습도구·공·의자 던지기", cat:"aggr"},
   verbal:{label:"소리 지르기·욕설", hint:"비난, 괴성, 거친 항의", cat:"aggr"},
@@ -1152,7 +1211,7 @@ const FORM_GROUPS = [
   {id:"g3", tier:"서식"}
 ];
 const FORMS = [
-  {id:"c1", g:"g1", no:"부록 1", name:"「다:행 긍정행동」 온라인 플랫폼 활용", desc:"길라잡이 검색, ABC 관찰기록, 누적기록과 서식 활용 방법을 교실 장면별로 안내하는 활용 가이드", tag:"플랫폼 활용 · 한글(.hwpx)", file:"forms/appendix-1-guide.zip", dl:"부록1_다행 긍정행동 온라인 플랫폼 활용 가이드.zip", full:false, art:"site", card:true},
+  {id:"c1", g:"g1", no:"부록 1", name:"「다:행 긍정행동」 온라인 플랫폼 활용", desc:"길라잡이 검색, ABC 관찰 기록, 누적기록과 서식 활용 방법을 교실 장면별로 안내하는 활용 가이드", tag:"플랫폼 활용 · 한글(.hwpx)", file:"forms/appendix-1-guide.zip", dl:"부록1_다행 긍정행동 온라인 플랫폼 활용 가이드.zip", full:false, art:"site", card:true},
   {id:"c2", g:"g2", no:"부록 2", name:"공격성 대체훈련(ART) 프로그램", desc:"사회 기술·분노 통제·도덕성 추론 훈련으로 구성된 ART를 1·2단계에 맞게 재구성한 프로그램과 초·중등 적용 사례", tag:"프로그램 · 1·2단계", file:"forms/appendix-all.zip", dl:"부록_바로 활용하는 다행 긍정행동 자료.zip", full:true, art:"talk", card:true},
   {id:"c3", g:"g3", no:"부록 3", name:"사회 기술 수행 점검지", desc:"기술을 언제·어디서·누구와 시도할지 정하고, 수행한 뒤 스스로 평가하는 점검지", tag:"서식 · ART 연계", file:"forms/appendix-3.zip", dl:"부록3_사회 기술 수행 점검지.zip", full:false, art:"check", card:true},
   {id:"c4", g:"g3", no:"부록 4", name:"긍정행동 실천 워크북 및 행동계약서", desc:"목표 행동과 약속을 함께 정하는 행동계약서, 긍정 행동 활동지, 행동계약 이행 점검표", tag:"서식 3종 · 2단계", file:"forms/appendix-4.zip", dl:"부록4_긍정행동 실천 워크북 및 행동계약서.zip", full:false, art:"contract", card:true},
@@ -1394,8 +1453,8 @@ const state = {
   settings:{id:"settings", ack:false, ackAt:null, idleMin:10},
   vault:null, key:null, students:[], records:[], draft:null, draftAt:null, draftErr:false, loadErrors:0,
   search:{mode:"situation", q:"", level:"all", type:"all", cat:"all", sort:"behavior"},
-  hist:{sid:"all", from:"", to:"", type:"all", place:"all"},
-  exp:{fmt:"json", sid:"all", from:"", to:""},
+  hist:{sid:"all", from:"", to:"", type:"all", place:"all", view:"list"},
+  exp:{fmt:"json", sid:"all", from:"", to:"", stats:"yes"},
   review:null, panel:{open:false, caseId:null, level:"all", opener:null},
   saving:false, lastActive:Date.now(), fails:0, waitUntil:0, restore:null
 };
@@ -1759,8 +1818,8 @@ function caseBodyHTML(c){
   return `${safety}
   <section class="cs"><p class="scene">${esc(c.scene)}</p></section>
   <section class="cs" id="cs-1"><h2 class="sec-h"><span class="sn">1</span>문제행동 이해 <small>관찰기록 · 가설 설정 · 원인분석</small></h2>
-    <h3 class="sub-h">가. ABC 관찰기록 예시</h3>
-    <div class="abc-table" role="table" aria-label="ABC 관찰기록 예시">
+    <h3 class="sub-h">가. ABC 관찰 기록 예시</h3>
+    <div class="abc-table" role="table" aria-label="ABC 관찰 기록 예시">
       <div class="abt-row abt-head" role="row"><span role="columnheader">회차</span><span role="columnheader">선행사건(A)</span><span role="columnheader">행동(B)</span><span role="columnheader">결과(C)</span></div>
       ${c.abc.map(r=>`<div class="abt-row" role="row"><span class="r" role="cell">${esc(r.r)}</span><span class="a" role="cell"><i>A</i>${esc(r.a)}</span><span class="b" role="cell"><i>B</i>${esc(r.b)}</span><span class="c" role="cell"><i>C</i>${esc(r.c)}</span></div>`).join("")}
     </div>
@@ -1797,7 +1856,7 @@ VIEWS.case = ()=>{
       <div class="side-card"><h2>원문 위치</h2>
         <dl class="kv"><dt>장</dt><dd>Ⅳ. 사례로 알아보는 문제행동 지도</dd><dt>유형</dt><dd>${esc(CATS[c.cat].label)}</dd><dt>사례</dt><dd>사례 ${c.no} · ${esc(c.lvText)}</dd><dt>쪽</dt><dd class="muted">확정본에서 반영</dd></dl></div>
       <div class="side-card"><h2>이 사례로 할 수 있는 일</h2>
-        <a class="btn teal" href="#record">${ic("pen","sm")}비슷한 상황 ABC 기록하기</a>
+        <a class="btn teal" href="#record">${ic("pen","sm")}비슷한 상황 ABC 관찰 기록하기</a>
         <a class="btn ghost" href="#library">${ic("download","sm")}행동계약서·CICO 서식</a></div>
       ${same.length?`<div class="side-card"><h2>비슷한 행동의 다른 사례</h2>${same.map(x=>`<a class="mini-case" href="#case-${x.id}"><small>${esc(CATS[x.cat].short)} · 사례 ${x.no} · ${esc(x.lvText)}</small>${esc(x.t)}</a>`).join("")}</div>`:""}
       <p class="small muted">지도 절차는 길라잡이 원문을 그대로 보여 주며, 새로운 처방을 자동으로 만들지 않습니다.</p>
@@ -1806,7 +1865,7 @@ VIEWS.case = ()=>{
 };
 
 /* =========================================================
-   S05 ABC 기록 작성
+   S05 ABC 관찰 기록 작성
    ========================================================= */
 function chipRow(sec, chips, sel){ return `<div class="chips" role="group" aria-label="빠른 선택">${chips.filter(c=>!c.hidden||sel.includes(c.id)).map(c=>`<button type="button" class="chip" aria-pressed="${sel.includes(c.id)}" data-act="tag" data-sec="${sec}" data-id="${c.id}">${esc(c.label)}</button>`).join("")}</div>`; }
 function secStatus(d,sec){ const s=d[sec]; if(s.none) return "미관찰"; return (s.tags.length||s.text.trim()) ? "작성함" : "비어 있음"; }
@@ -1828,7 +1887,7 @@ function abcCard(sec){
 VIEWS.record = ()=>{
   const d=state.draft;
   const stuOpts = state.students.map(s=>`<option value="${esc(s.id)}">${esc(s.code)}${s.alias?" · "+esc(s.alias):""}</option>`).join("");
-  return `<div class="page-head"><h1>${d.id?"ABC 기록 수정":"ABC 관찰 기록"}</h1><div class="right"><span class="pill" id="draftStatus" role="status"></span></div>
+  return `<div class="page-head"><h1>${d.id?"ABC 관찰 기록 수정":"ABC 관찰 기록"}</h1><div class="right"><span class="pill" id="draftStatus" role="status"></span></div>
     <p class="sub">A·B·C 어느 칸부터 적어도 괜찮아요. 입력한 내용은 이 기기에 암호화되어 자동으로 임시저장됩니다.</p></div>
   <div class="notice-bar" role="note">${ic("shield","sm")}<b>이 기기에만 암호화 저장</b><span>· 실명·연락처·가정사는 적지 않기</span><span>· 공용 기기 사용 자제</span><a class="btn link" href="#privacy">안내 보기</a></div>
   <details class="primer" ${state.records.length?"":"open"}><summary>${ic("eye","sm")}ABC 관찰, 이렇게 봐요</summary><div class="primer-in">${abcPrimerHTML()}</div></details>
@@ -2118,7 +2177,7 @@ function recCard(r){
 }
 VIEWS.history = ()=>{
   const h=state.hist;
-  return `<div class="page-head"><h1>누적기록</h1><div class="right"><button class="btn ghost" type="button" data-act="toExport">${ic("download","sm")}Excel·PDF로 내보내기</button><a class="btn primary" href="#record">${ic("pen","sm")}새 기록</a></div><p class="sub">완료 저장한 기록을 날짜순으로 봅니다. 기능 판정이나 통계는 제공하지 않아요.</p></div>
+  return `<div class="page-head"><h1>누적기록</h1><div class="right"><button class="btn ghost" type="button" data-act="toExport">${ic("download","sm")}Excel·PDF로 내보내기</button><a class="btn primary" href="#record">${ic("pen","sm")}새 기록</a></div><p class="sub">완료 저장한 기록을 날짜순 목록이나 간단한 통계로 봅니다. 통계는 기록의 흐름을 살피는 참고 자료이며, 행동의 기능을 판정하지 않아요.</p></div>
    <div class="hist-filters" role="search" aria-label="기록 필터">
     <div class="field"><label for="hS" class="small">학생</label><select id="hS" class="sel" data-hf="sid"><option value="all">전체 학생</option>${state.students.map(s=>`<option value="${esc(s.id)}">${esc(s.code)}</option>`).join("")}</select></div>
     <div class="field"><label for="hF" class="small">시작일</label><input type="date" id="hF" class="inp" data-hf="from" value="${esc(h.from)}"></div>
@@ -2126,14 +2185,90 @@ VIEWS.history = ()=>{
     <div class="field"><label for="hY" class="small">행동 유형</label><select id="hY" class="sel" data-hf="type"><option value="all">전체</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join("")}</select></div>
     <div class="field"><label for="hP" class="small">장소</label><select id="hP" class="sel" data-hf="place"><option value="all">전체</option>${PLACES.map(p=>`<option>${esc(p)}</option>`).join("")}</select></div>
    </div>
+   <div class="hist-bar"><div class="tabs" role="tablist" aria-label="보기 방식">
+     <button type="button" role="tab" data-act="histView" data-v="list" aria-selected="${h.view!=="stats"}">${ic("list","sm")}목록</button>
+     <button type="button" role="tab" data-act="histView" data-v="stats" aria-selected="${h.view==="stats"}">${ic("chart","sm")}통계</button></div></div>
    <div id="histList"></div>`;
 };
 AFTER.history = ()=>{ const h=state.hist; if(h.sid!=="all"&&!stuById(h.sid)) h.sid="all"; $("#hS").value=h.sid; $("#hY").value=h.type; $("#hP").value=h.place; drawHistory(); };
+function histRecords(){ const h=state.hist; return sortRecs(state.records.filter(r=> (h.sid==="all"||r.studentId===h.sid) && (!h.from||r.date>=h.from) && (!h.to||r.date<=h.to) && (h.type==="all"||recTypes(r).includes(h.type)) && (h.place==="all"||r.place===h.place))); }
+/* ---------- 누적기록 통계 (화면·PDF·Excel 공용) ---------- */
+const isoD = t => `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+function countBy(list){ const m=new Map(); for(const k of list) if(k) m.set(k,(m.get(k)||0)+1); return [...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"ko")); }
+function statsData(rs){
+  const dates=rs.map(r=>r.date).filter(Boolean).sort(); const first=dates[0]||"", last=dates[dates.length-1]||"";
+  const D=d=>new Date(d+"T00:00:00");
+  const span = first ? Math.round((D(last)-D(first))/864e5)+1 : 0;
+  const unit = span<=21 ? "day" : span<=182 ? "week" : "month";
+  const keyOf = d => { const t=D(d); if(unit==="week") t.setDate(t.getDate()-((t.getDay()+6)%7)); if(unit==="month") t.setDate(1); return isoD(t); };
+  const per=countBy(rs.map(r=>keyOf(r.date))); const perMap=new Map(per);
+  const buckets=[]; if(first){ const t=D(keyOf(first)), end=D(keyOf(last)); while(t<=end && buckets.length<60){ const k=isoD(t); buckets.push([k,perMap.get(k)||0]); if(unit==="day") t.setDate(t.getDate()+1); else if(unit==="week") t.setDate(t.getDate()+7); else t.setMonth(t.getMonth()+1); } }
+  const lab=(BY,sec)=>rs.flatMap(r=>r[sec].none?["관찰하지 못함"]:r[sec].tags.map(id=>(BY[id]||{}).label));
+  const ints=[0,0,0,0]; rs.forEach(r=>ints[r.intensity||0]++);
+  const iv=rs.filter(r=>r.intensity).map(r=>r.intensity);
+  const fq=rs.filter(r=>r.freq!==""&&!isNaN(+r.freq)).map(r=>+r.freq), du=rs.filter(r=>r.dur!==""&&!isNaN(+r.dur)).map(r=>+r.dur);
+  return { n:rs.length, first, last, span, unit, buckets, students:new Set(rs.map(r=>r.studentId)).size,
+    a:countBy(lab(A_BY,"a")), b:countBy(lab(B_BY,"b")), c:countBy(lab(C_BY,"c")),
+    place:countBy(rs.map(r=>r.place||"미입력")), activity:countBy(rs.map(r=>r.activity||"미입력")),
+    ints, intAvg: iv.length ? iv.reduce((x,y)=>x+y,0)/iv.length : null,
+    freqSum: fq.reduce((x,y)=>x+y,0), freqN:fq.length, durAvg: du.length ? du.reduce((x,y)=>x+y,0)/du.length : null };
+}
+const UNIT_LABEL={day:"날짜별", week:"주별(월요일 시작)", month:"월별"};
+function bucketLabel(k,unit){ const [y,m,d]=k.split("-").map(Number); return unit==="month" ? `${y!==new Date().getFullYear()?String(y).slice(2)+".":""}${m}월` : `${m}/${d}`; }
+function stBars(title, items, cls, total, more){
+  const top=items.slice(0,5), max=Math.max(1,...top.map(x=>x[1]));
+  const body = top.length ? `<ol class="st-bars">${top.map(([k,v])=>`<li><span class="st-k">${esc(k)}</span><span class="st-track"><i class="${cls}" style="width:${Math.max(4,v/max*100).toFixed(1)}%"></i></span><b>${v}<small>${total?` · ${Math.round(v/total*100)}%`:""}</small></b></li>`).join("")}</ol>${items.length>5?`<p class="st-more">그 밖의 항목 ${items.length-5}개</p>`:""}` : `<p class="st-empty">빠른 선택으로 고른 항목이 없어요.</p>`;
+  return `<section class="st-card"><h3>${title}</h3>${more?`<p class="st-sub">${more}</p>`:""}${body}</section>`;
+}
+function statsHTML(rs){
+  const s=statsData(rs);
+  if(!s.n) return `<div class="empty"><h3>통계로 볼 기록이 없어요</h3></div>`;
+  const per=s.buckets, pmax=Math.max(1,...per.map(x=>x[1])), every=Math.ceil(per.length/12);
+  const fmtD=d=>{ const [y,m,dd]=d.split("-").map(Number); return `${y}.${m}.${dd}`; };
+  const intTotal=s.ints.reduce((x,y)=>x+y,0)||1;
+  const INT_C=["none","i1","i2","i3"], INT_L=["미입력",...INTENSITY.map(i=>i.label)];
+  return `<div class="stats">
+    <div class="st-kpis">
+      <div><span>기록</span><b>${s.n}<small>건</small></b></div>
+      <div><span>관찰 기간</span><b>${s.span}<small>일</small></b><em>${esc(fmtD(s.first))} ~ ${esc(fmtD(s.last))}</em></div>
+      <div><span>학생</span><b>${s.students}<small>명</small></b></div>
+      <div><span>평균 강도</span><b>${s.intAvg==null?"—":s.intAvg.toFixed(1)}<small>${s.intAvg==null?"":" / 3"}</small></b>${s.durAvg!=null?`<em>평균 지속 ${s.durAvg.toFixed(1)}분</em>`:""}</div>
+    </div>
+    <section class="st-card st-wide"><h3>시기별 기록 수</h3><p class="st-sub">${UNIT_LABEL[s.unit]}</p>
+      <div class="st-cols" style="--n:${per.length}">${per.map(([k,v],i)=>`<div class="st-col" title="${esc(bucketLabel(k,s.unit))} ${v}건"><b>${v||""}</b><i style="height:${(v/pmax*100).toFixed(1)}%"></i><span>${i%every===0?esc(bucketLabel(k,s.unit)):""}</span></div>`).join("")}</div>
+    </section>
+    <div class="st-grid3">
+      ${stBars('<i class="st-key ka">A</i>자주 나타난 선행사건', s.a, "ka", s.n)}
+      ${stBars('<i class="st-key kb">B</i>자주 나타난 행동', s.b, "kb", s.n)}
+      ${stBars('<i class="st-key kc">C</i>자주 나타난 후속결과', s.c, "kc", s.n)}
+    </div>
+    <div class="st-grid3">
+      ${stBars("장소", s.place, "kp", s.n)}
+      ${stBars("활동", s.activity, "kp", s.n)}
+      <section class="st-card"><h3>강도</h3>
+        <div class="st-stack">${s.ints.map((v,i)=>v?`<i class="${INT_C[i]}" style="width:${(v/intTotal*100).toFixed(1)}%"></i>`:"").join("")}</div>
+        <ul class="st-legend">${[1,2,3,0].map(i=>`<li><i class="${INT_C[i]}"></i>${INT_L[i]}<b>${s.ints[i]}</b></li>`).join("")}</ul>
+      </section>
+    </div>
+    <p class="st-foot">비율은 기록 ${s.n}건 대비입니다. 한 기록에 여러 항목을 고를 수 있어 합이 100%를 넘을 수 있어요. 통계는 반복되는 상황을 찾는 참고 자료이며, 기능 가설은 기록과 면담을 함께 보고 세웁니다.</p>
+  </div>`;
+}
+function statsAOA(rs){
+  const s=statsData(rs); const bar=(v,max)=>v?"█".repeat(Math.max(1,Math.round(v/Math.max(1,max)*20))):"";
+  const rows=[["「다:행 긍정행동」 온라인 플랫폼 · 누적기록 통계"],["범위",scopeText()],["기록 수",s.n],["관찰 기간",`${s.first} ~ ${s.last} (${s.span}일)`],["학생 수",s.students],["평균 강도",s.intAvg==null?"":Number(s.intAvg.toFixed(2))],["평균 지속시간(분)",s.durAvg==null?"":Number(s.durAvg.toFixed(1))],[]];
+  const block=(title,items,withPct=true)=>{ const max=Math.max(1,...items.map(x=>x[1])); rows.push([title,"건수",withPct?"비율":"","막대"]); items.forEach(([k,v])=>rows.push([k,v,withPct?Math.round(v/s.n*100)/100:"",bar(v,max)])); rows.push([]); };
+  block(`시기별 기록 수 (${UNIT_LABEL[s.unit]})`, s.buckets.map(([k,v])=>[k,v]), false);
+  block("A 선행사건",s.a); block("B 행동",s.b); block("C 후속결과",s.c); block("장소",s.place); block("활동",s.activity);
+  block("강도",[1,2,3,0].map(i=>[i?`${i} · ${INTENSITY[i-1].label}`:"미입력",s.ints[i]]));
+  rows.push(["안내","비율은 전체 기록 수 대비이며, 한 기록에 여러 항목을 고를 수 있어 합이 100%를 넘을 수 있습니다. 통계는 참고 자료이며 행동의 기능을 판정하지 않습니다."]);
+  return rows;
+}
 function drawHistory(){
   const h=state.hist, box=$("#histList"); if(!box) return;
-  const rs=sortRecs(state.records.filter(r=> (h.sid==="all"||r.studentId===h.sid) && (!h.from||r.date>=h.from) && (!h.to||r.date<=h.to) && (h.type==="all"||recTypes(r).includes(h.type)) && (h.place==="all"||r.place===h.place)));
-  if(!state.records.length){ box.innerHTML=`<div class="empty"><h3>아직 완료 저장한 기록이 없어요</h3><p class="muted">ABC 기록을 작성해 완료 저장하면 이곳에 날짜순으로 쌓입니다.</p><div class="row"><a class="btn primary" href="#record">${ic("pen","sm")}첫 기록 쓰기</a>${state.students.length?"":`<button class="btn ghost" type="button" data-act="loadSample">예시 데이터로 둘러보기</button>`}</div></div>`; return; }
+  const rs=histRecords();
+  if(!state.records.length){ box.innerHTML=`<div class="empty"><h3>아직 완료 저장한 기록이 없어요</h3><p class="muted">ABC 관찰 기록을 작성해 완료 저장하면 이곳에 날짜순으로 쌓입니다.</p><div class="row"><a class="btn primary" href="#record">${ic("pen","sm")}첫 기록 쓰기</a>${state.students.length?"":`<button class="btn ghost" type="button" data-act="loadSample">예시 데이터로 둘러보기</button>`}</div></div>`; return; }
   if(!rs.length){ box.innerHTML=`<div class="empty"><h3>조건에 맞는 기록이 없어요</h3><button class="btn ghost sm" type="button" data-act="clearHist">필터 모두 해제</button></div>`; return; }
+  if(h.view==="stats"){ box.innerHTML=`<p class="small muted st-note">필터 조건에 맞는 기록 ${rs.length}건으로 계산했어요. A·B·C 항목은 빠른 선택으로 고른 것만 셉니다.</p>`+statsHTML(rs); return; }
   let html=`<p class="small muted" style="margin-bottom:6px">${rs.length}건</p><div class="timeline">`, last="";
   for(const r of rs){ if(r.date!==last){ html+=`<h2 class="day-h">${esc(fmtDateFull(r.date))}</h2>`; last=r.date; } html+=recCard(r); }
   box.innerHTML=html+"</div>";
@@ -2293,7 +2428,7 @@ function bindGate(){
 VIEWS.security = ()=>{
   const st=state.settings;
   const lockCard = !state.vault
-    ? `<div class="sec-card"><h2><span class="ib">${ic("lock")}</span>잠금</h2><p class="muted">아직 기록 공간이 없어요. ABC 기록을 처음 쓸 때 이 기기 전용 암호를 정합니다.</p><a class="btn primary" href="#record">기록 시작하기</a></div>`
+    ? `<div class="sec-card"><h2><span class="ib">${ic("lock")}</span>잠금</h2><p class="muted">아직 기록 공간이 없어요. ABC 관찰 기록을 처음 쓸 때 이 기기 전용 암호를 정합니다.</p><a class="btn primary" href="#record">기록 시작하기</a></div>`
     : `<div class="sec-card"><h2><span class="ib">${ic("lock")}</span>잠금</h2>
        <div class="row"><span class="pill ${state.key?"ok":"warn"}">${state.key?"지금 열려 있음":"잠겨 있음"}</span>${state.key?`<button class="btn ghost sm" type="button" data-act="lockNow">${ic("lock","sm")}지금 잠그기</button>`:`<a class="btn primary sm" href="#record">잠금 풀기</a>`}</div>
        <div class="field"><label for="idle">사용하지 않으면 자동 잠금</label><select id="idle" class="sel"><option value="5">5분 후</option><option value="10">10분 후</option><option value="15">15분 후</option><option value="30">30분 후</option></select></div>
@@ -2392,6 +2527,12 @@ function exportBody(){
       <div class="field"><label for="exTo" class="small">종료일</label><input type="date" id="exTo" class="inp" data-ex="to" value="${esc(ex.to)}"></div>
     </div>
     <p class="small" id="exCount" aria-live="polite"></p>
+    <fieldset class="st-opt"><legend>통계 시각화</legend>
+      <div class="st-opt-row">
+        <label class="st-radio"><input type="radio" name="exStats" value="yes" data-ex="stats" ${ex.stats!=="no"?"checked":""}><span><b>넣기</b><small>${ex.fmt==="pdf"?"첫 쪽에 통계 그래프를 넣고, 기록은 다음 쪽부터 이어져요.":"'통계' 시트에 항목별 개수와 막대 표시를 넣어요."}</small></span></label>
+        <label class="st-radio"><input type="radio" name="exStats" value="no" data-ex="stats" ${ex.stats==="no"?"checked":""}><span><b>넣지 않기</b><small>기록 목록만 내보내요.</small></span></label>
+      </div>
+    </fieldset>
     <div class="sample-banner">${ic("alert","sm")}<span><b>암호화되지 않은 파일이에요.</b> 파일을 여는 사람은 누구나 학생 코드와 관찰 내용을 볼 수 있어요. 공용 PC에 남기지 말고 쓴 뒤에는 지우세요. 이 파일로는 복원할 수 없어요.</span></div>
     <div class="field"><label for="exPw">이 기기 전용 암호 확인</label><input type="password" id="exPw" class="inp" autocomplete="current-password"><span class="hint">암호화되지 않은 파일을 만들기 전에 한 번 더 확인해요.</span></div>`;
 }
@@ -2409,7 +2550,8 @@ async function buildXlsx(rs){
   ws2["!cols"]=[{wch:12},{wch:18},{wch:9},{wch:12},{wch:12}];
   const info=X.utils.aoa_to_sheet([["「다:행 긍정행동」 온라인 플랫폼 · ABC 관찰 기록"],["만든 날짜",fmtStamp(Date.now())],["범위",scopeText()],["기록 수",rs.length],["주의","이 파일은 암호화되어 있지 않습니다. 학생을 알아볼 수 있는 정보가 들어 있을 수 있으니 안전하게 보관하고 사용 후 삭제하세요."]]);
   info["!cols"]=[{wch:12},{wch:90}];
-  const wb=X.utils.book_new(); X.utils.book_append_sheet(wb,ws,"관찰 기록"); X.utils.book_append_sheet(wb,ws2,"학생별 요약"); X.utils.book_append_sheet(wb,info,"안내");
+  const wb=X.utils.book_new(); X.utils.book_append_sheet(wb,ws,"관찰 기록"); X.utils.book_append_sheet(wb,ws2,"학생별 요약");
+  if(state.exp.stats!=="no"){ const st=X.utils.aoa_to_sheet(statsAOA(rs)); for(const k in st){ if(k[0]==="C" && st[k] && st[k].t==="n") st[k].z="0%"; } st["!cols"]=[{wch:30},{wch:8},{wch:8},{wch:24}]; X.utils.book_append_sheet(wb,st,"통계"); } X.utils.book_append_sheet(wb,info,"안내");
   const mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
   return {name:`pbs-abc-records-${fileStamp()}.xlsx`, mime, data:new Blob([X.write(wb,{bookType:"xlsx",type:"array"})],{type:mime})};
 }
@@ -2422,6 +2564,11 @@ async function buildPdf(rs){
     const pages=[]; const newPage=()=>{ const p=document.createElement("div"); p.className="pdf-page"; host.append(p); pages.push(p); return p; };
     let page=newPage();
     page.insertAdjacentHTML("beforeend",`<div class="pdf-head"><div class="pdf-brand">「다:행 긍정행동」 온라인 플랫폼</div><h1>ABC 관찰 기록</h1><div class="pdf-meta">${esc(scopeText())} · 기록 ${rs.length}건 · ${esc(fmtStamp(Date.now()))} 작성</div><div class="pdf-warn">암호화되지 않은 문서입니다. 학생을 알아볼 수 있는 정보가 들어 있을 수 있으니 안전하게 보관하고, 쓴 뒤에는 지워 주세요.</div></div>`);
+    if(state.exp.stats!=="no"){
+      const sw=document.createElement("div"); sw.className="pdf-stats"; sw.innerHTML=`<h2 class="pdf-sec">누적기록 통계</h2>${statsHTML(rs)}`; page.append(sw);
+      if(sw.offsetTop+sw.offsetHeight>BOTTOM){ sw.remove(); page=newPage(); page.append(sw); }
+      page=newPage(); page.insertAdjacentHTML("beforeend",`<h2 class="pdf-sec">관찰 기록 ${rs.length}건</h2>`);
+    }
     let lastStu=null;
     for(const r of rs){
       const x=recRow(r);
@@ -2556,7 +2703,8 @@ document.addEventListener("click", async e=>{
         actions:[{label:"취소",value:null},{label:"바꾸기",kind:"primary",value:true,validate:async r=>{ const e2=$("#cpErr",r), f=m=>{e2.textContent=m;e2.hidden=false;return false;}; const o=$("#cp0",r).value,n1=$("#cp1",r).value,n2=$("#cp2",r).value; if(n1.length<8) return f("새 암호는 8자 이상이어야 해요."); if(n1!==n2) return f("새 암호가 서로 다릅니다."); const ok=await changePassword(o,n1); if(!ok) return f("지금 암호가 맞지 않습니다."); return true; }}]});
       if(res) toast("암호를 바꿨습니다"); break; }
     case "noticeModal": openModal({title:"개인정보 보호 안내", html:`<ul class="notice-list compact">${NOTICES.map(n=>`<li><span class="ib">${ic(n.i)}</span><div><b>${esc(n.t)}</b><p>${esc(n.p)}</p></div></li>`).join("")}</ul>${state.settings.ackAt?`<p class="small muted">${esc(fmtStamp(state.settings.ackAt))}에 확인한 안내입니다.</p>`:""}`, actions:[{label:"닫기",value:null,kind:"primary"}]}); break;
-    case "toExport": state.exp={fmt:"xlsx", sid:state.hist.sid, from:state.hist.from, to:state.hist.to}; go("security"); setTimeout(()=>{ const c=$("#bkCard"); c&&c.scrollIntoView({block:"start",behavior:"smooth"}); },60); break;
+    case "histView": state.hist.view=el.dataset.v; $$("[data-act=histView]").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.v===state.hist.view))); drawHistory(); break;
+    case "toExport": state.exp={fmt:"xlsx", sid:state.hist.sid, from:state.hist.from, to:state.hist.to, stats:state.exp.stats||"yes"}; go("security"); setTimeout(()=>{ const c=$("#bkCard"); c&&c.scrollIntoView({block:"start",behavior:"smooth"}); },60); break;
     case "jumpTo": { const t=document.getElementById(el.dataset.v); if(t){ t.scrollIntoView({behavior:"smooth",block:"start"}); } break; }
     case "dlForm": if(el.getAttribute("aria-disabled")!=="true") downloadForm(el.dataset.id, el); break;
     case "rsCheck": restoreCheck(); break;
