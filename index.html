@@ -1125,7 +1125,7 @@ body{overflow-x:clip}
 .pdf-page .st-flow em{white-space:nowrap}
 
 /* ===== PDF 개별 보고서 (html2canvas용: hex 색, 고정 배치) ===== */
-.rp{--rp-fs:10.5px;padding:46px 50px 56px;font-family:var(--f-body);color:#111827;font-size:11.5px;line-height:1.5;letter-spacing:0}
+.rp{--rp-fs:10px;padding:46px 50px 56px;font-family:var(--f-body);color:#111827;font-size:11.5px;line-height:1.5;letter-spacing:0}
 .rp *{letter-spacing:0}
 .rp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:10px;border-bottom:2.5px solid #1F2937}
 .rp-kicker{margin:0;font-size:10.5px;font-weight:700;color:#374151}
@@ -2662,8 +2662,8 @@ function exportBody(){
     ${ex.fmt==="pdf"?`<p class="small muted">PDF는 위기행동관리팀 정기 보고에 쓸 수 있는 학생별 개별 보고서로 만들어집니다. 전체 학생을 고르면 학생마다 차례로 들어가요.</p>`:""}
     <fieldset class="st-opt"><legend>통계 시각화</legend>
       <div class="st-opt-row">
-        <label class="st-radio"><input type="radio" name="exStats" value="yes" data-ex="stats" ${ex.stats!=="no"?"checked":""}><span><b>넣기</b><small>${ex.fmt==="pdf"?"학생별 개별 보고서로 1쪽 통계 보고, 2쪽 누적 기록을 만들어요.":"'통계' 시트에 항목별 개수와 막대 표시를 넣어요."}</small></span></label>
-        <label class="st-radio"><input type="radio" name="exStats" value="no" data-ex="stats" ${ex.stats==="no"?"checked":""}><span><b>넣지 않기</b><small>${ex.fmt==="pdf"?"학생별 누적 기록 한 쪽만 만들어요.":"기록 목록만 내보내요."}</small></span></label>
+        <label class="st-radio"><input type="radio" name="exStats" value="yes" data-ex="stats" ${ex.stats!=="no"?"checked":""}><span><b>넣기</b><small>${ex.fmt==="pdf"?"학생별 개별 보고서로 1쪽 통계 보고, 2쪽부터 누적 기록을 만들어요.":"'통계' 시트에 항목별 개수와 막대 표시를 넣어요."}</small></span></label>
+        <label class="st-radio"><input type="radio" name="exStats" value="no" data-ex="stats" ${ex.stats==="no"?"checked":""}><span><b>넣지 않기</b><small>${ex.fmt==="pdf"?"학생별 누적 기록만 만들어요.":"기록 목록만 내보내요."}</small></span></label>
       </div>
     </fieldset>
     <div class="sample-banner">${ic("alert","sm")}<span><b>암호화되지 않은 파일이에요.</b> 파일을 여는 사람은 누구나 학생 코드와 관찰 내용을 볼 수 있어요. 공용 PC에 남기지 말고 쓴 뒤에는 지우세요. 이 파일로는 복원할 수 없어요.</span></div>
@@ -2744,13 +2744,12 @@ function rpRecordsPage(stu, rs, n, total){
   const rows=ord.map((r,i)=>{ const x=recRow(r); const ind=[r.freq!==""?`${r.freq}회`:"", r.dur!==""?`${r.dur}분`:"", r.intensity?`강도 ${r.intensity}`:""].filter(Boolean).join(" · ");
     return `<tr><td class="c">${i+1}</td><td class="c nw">${esc(rpShort(r.date))}<br>${esc(r.time||"")}</td><td>${esc([r.place,r.activity].filter(Boolean).join(" · "))}</td><td>${esc(rpCut(x.a||"—",120))}</td><td>${esc(rpCut(x.b||"—",120))}</td><td>${esc(rpCut(x.c||"—",120))}</td><td class="c">${esc(ind||"—")}</td></tr>`; });
   const first=ord[0]?.date, last=ord[ord.length-1]?.date;
-  return { ord, rows, html:(shown, omitted)=>`<div class="pdf-page rp">
-  ${rpHead(stu,"학생 행동 관찰 개별 보고서","2. 누적 기록 — ABC 관찰 기록 목록")}
+  return { ord, rows, html:(shown, cont)=>`<div class="pdf-page rp">
+  ${rpHead(stu,"학생 행동 관찰 개별 보고서",`2. 누적 기록 — ABC 관찰 기록 목록${cont?" (계속)":""}`)}
   <p class="rp-line"><b>학생 코드</b> ${esc(stu.code||"")}${stu.alias?` (${esc(stu.alias)})`:""}　<b>보고 기간</b> ${esc(rpDate(first))} ~ ${esc(rpDate(last))}　<b>기록</b> ${ord.length}건</p>
   <table class="rp-grid rp-recs"><colgroup><col style="width:30px"><col style="width:58px"><col style="width:84px"><col><col><col><col style="width:74px"></colgroup>
     <thead><tr><th>번호</th><th>일시</th><th>장소·활동</th><th>선행사건(A)</th><th>행동(B)</th><th>후속결과(C)</th><th>빈도·지속·강도</th></tr></thead>
     <tbody>${shown.join("")}</tbody></table>
-  ${omitted?`<p class="rp-note">※ 지면 관계로 앞쪽 기록 ${omitted}건(1~${omitted}번)은 생략했습니다. 전체 기록은 Excel로 내보내 확인하세요.</p>`:""}
   <p class="rp-note">※ '관찰하지 못함'은 해당 장면을 직접 보지 못했음을 뜻합니다. 기록 내용은 관찰한 사실이며 해석을 포함하지 않도록 작성되었습니다.</p>
   ${rpFoot(stu,n,total)}
 </div>` };
@@ -2767,16 +2766,17 @@ async function buildPdf(rs){
     for(const sid of sids){
       const stu=stuById(sid)||{code:"학생 미상"}; const mine=rs.filter(r=>r.studentId===sid);
       if(withStats){ host.insertAdjacentHTML("beforeend",rpStatsPage(stu,mine,per)); pages.push(host.lastElementChild); }
-      // 누적 기록: 한 쪽에 들어가도록 글자 크기를 줄이고, 그래도 넘치면 앞쪽 기록부터 생략
-      const rp=rpRecordsPage(stu,mine,per,per); let done=false;
-      for(const fs of [10.5,10,9.5,9,8.5]){
-        host.insertAdjacentHTML("beforeend",rp.html(rp.rows,0)); let pg=host.lastElementChild; pg.style.setProperty("--rp-fs",fs+"px");
-        const fits=()=>{ const foot=pg.querySelector(".rp-foot"); const notes=[...pg.querySelectorAll(".rp-note")]; const last=notes[notes.length-1]||pg.querySelector(".rp-recs"); return last.offsetTop+last.offsetHeight <= foot.offsetTop-6; };
-        if(fits()){ pages.push(pg); done=true; break; }
-        if(fs===8.5){ let k=1; while(k<rp.rows.length){ pg.remove(); host.insertAdjacentHTML("beforeend",rp.html(rp.rows.slice(k),k)); pg=host.lastElementChild; pg.style.setProperty("--rp-fs",fs+"px"); pg.querySelectorAll(".rp-recs tbody tr").forEach((tr,i)=>{ tr.firstElementChild.textContent=k+i+1; }); if(fits()) break; k++; } pages.push(pg); done=true; break; }
-        pg.remove();
+      // 누적 기록: 쪽이 차면 다음 쪽으로 이어서 (표 머리 반복)
+      const rp=rpRecordsPage(stu,mine,0,0); let rest=rp.rows.slice(), cont=false; const mineP=pages.length-(withStats?1:0);
+      while(rest.length){
+        host.insertAdjacentHTML("beforeend",rp.html(rest,cont)); const pg=host.lastElementChild;
+        const foot=pg.querySelector(".rp-foot"), body=pg.querySelector(".rp-recs tbody");
+        const fits=()=>{ const notes=[...pg.querySelectorAll(".rp-note")]; const last=notes[notes.length-1]||pg.querySelector(".rp-recs"); return last.offsetTop+last.offsetHeight <= foot.offsetTop-6; };
+        let k=rest.length; while(k>1 && !fits()){ body.lastElementChild.remove(); k--; }
+        pages.push(pg); rest=rest.slice(k); cont=true;
       }
-      if(!done) throw new Error("layout");
+      const stuPages=pages.slice(mineP), tot=stuPages.length;
+      stuPages.forEach((pg,i)=>{ pg.querySelector(".rp-foot span:last-child").textContent=`${stu.code||""} · ${i+1} / ${tot}`; });
     }
     if(document.fonts && document.fonts.ready) await document.fonts.ready;
     const { jsPDF } = window.jspdf; const pdf=new jsPDF({unit:"pt",format:"a4",compress:true});
