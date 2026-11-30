@@ -1109,6 +1109,12 @@ body{overflow-x:clip}
 .pdf-stats .st-stack{height:14px;margin-top:8px}.pdf-stats .st-legend{margin-top:8px;gap:4px}.pdf-stats .st-legend li{font-size:12px}
 .pdf-stats .st-more,.pdf-stats .st-empty{font-size:11px;margin-top:6px}
 .pdf-stats .pdf-sec{margin:12px 0 8px}
+
+/* PDF(html2canvas)는 color-mix 등 새 색 표기를 읽지 못하므로 PDF 쪽 안에서는 hex로 고정 */
+.pdf-page .st-col i{background:#D09A5A}
+.pdf-page .st-col.peak i{background:#8A4B7A}
+.pdf-page i.i1{background:#DDE9E4;box-shadow:inset 0 0 0 1px #9DB8AE}
+.pdf-page i.none{box-shadow:inset 0 0 0 1px #E1E3EB}
 </style>
 
 <header class="top">
