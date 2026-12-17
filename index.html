@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 </head>
 <body>
-<title>대구형 생활교육 PBS 「다:행 긍정행동」 프로그램 온라인 플랫폼</title>
+<title>대구형 PBS 「다:행 긍정행동」 온라인 플랫폼</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1173,13 +1175,19 @@ body{overflow-x:clip}
 .rp-recs tbody tr:nth-child(even) td{background:#F9FAFB}
 .rp i.md{display:inline-block;width:2.4px;height:2.4px;margin:0 1.6px;border-radius:50%;background:currentColor;vertical-align:middle;position:relative;top:-1px}
 .rp-foot{position:absolute;left:50px;right:50px;bottom:24px;display:flex;justify-content:space-between;gap:12px;padding-top:6px;border-top:1px solid #D1D5DB;font-size:9px;color:#6B7280}
+
+/* 확정 로고 */
+.brand-logo{display:block;width:46px;height:auto;flex:none}
+.intro-logo{display:block;width:min(100%,600px);height:auto;margin:0 0 4px -4px}
+.intro .intro-plat{margin-top:14px}
+@media (max-width:560px){.brand-logo{width:38px}.intro-logo{margin-left:-2px}}
 </style>
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#home" aria-label="대구형 생활교육 PBS 「다:행 긍정행동」 프로그램 온라인 플랫폼 홈">
-      <span class="brand-mark">다:행</span>
-      <span class="brand-txt"><b>긍정행동</b><small>대구형 생활교육 · 온라인 플랫폼</small></span>
+    <a class="brand" href="#home" aria-label="대구형 PBS 「다:행 긍정행동」 온라인 플랫폼 홈">
+      <img class="brand-logo" src="assets/logo-mark.png" alt="" width="256" height="215">
+      <span class="brand-txt"><b>다:행 긍정행동</b><small>대구형 PBS · 온라인 플랫폼</small></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#search" data-nav="search"><svg class="ico sm"><use href="#i-search"/></svg>PBS 검색</a>
@@ -1695,10 +1703,9 @@ VIEWS.home = ()=>{
   }
   return `
   <section class="intro">
-    <h1 class="sr">대구형 생활교육 PBS 「다:행 긍정행동」 프로그램 온라인 플랫폼 — 무엇을 할지 고르세요</h1>
+    <h1 class="sr">대구형 PBS 「다:행 긍정행동」 온라인 플랫폼 — 무엇을 할지 고르세요</h1>
     <div class="intro-text">
-    <p class="intro-kicker" aria-hidden="true"><span>대구형 생활교육</span><i></i><span class="k2">긍정적 행동지원(PBS) 프로그램</span></p>
-    <div class="intro-title" aria-hidden="true"><span class="intro-brk">「</span><span class="intro-pre"><span>다:행</span></span><span class="abc abc-ko" data-t="긍정행동"><span class="camo">긍정행동</span></span><span class="intro-brk">」</span></div>
+    <img class="intro-logo" src="assets/logo-wide.png" alt="" aria-hidden="true" width="1400" height="355">
     <p class="intro-plat" aria-hidden="true">프로그램 <b>온라인 플랫폼</b></p>
     <p class="intro-lead"><b>다<small>多</small> 함께 행<small>行</small>하고, 다 함께 행<small>幸</small>복한 학교</b>교육공동체 모두가 바람직한 행동을 함께 배우고 실천하는 학교 차원의 긍정적 행동지원 프로그램입니다. 교실 상황에 맞는 사례를 찾고, 학생의 행동을 기록해 이유를 살펴보세요.</p>
     </div>
